@@ -13,11 +13,11 @@ import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-
-import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AppUpdatePresenter;
+import android.widget.Toast;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -33,12 +33,20 @@ public final class UpdateStatusNotifier {
     private static final String CHANNEL_ID = "ytmodwanz_updates";
     private static final int NOTIFICATION_ID = 9017;
     private static final int REQ_NOTIF_PERM = 9018;
+    private static final String MODWANZ_PACKAGE = "com.modwanz.manager";
+    private static final String MODWANZ_FALLBACK_URL = "https://github.com/modwanz-ux/manager/releases/latest";
 
     private static volatile boolean sEnabled = false;
     private static WeakReference<Dialog> sActiveDialog = new WeakReference<>(null);
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private UpdateStatusNotifier() {}
+
+    public static void checkNow(Context context) {
+        Context appCtx = context.getApplicationContext();
+        Activity activity = findActivity(context);
+        new Thread(() -> checkAndNotify(appCtx, new WeakReference<>(activity), true)).start();
+    }
 
     public static void onToggleChanged(Context context, boolean enabled) {
         sEnabled = enabled;
@@ -59,15 +67,18 @@ public final class UpdateStatusNotifier {
                     new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
         }
 
-        new Thread(() -> checkAndNotify(appCtx, new WeakReference<>(activity))).start();
+        new Thread(() -> checkAndNotify(appCtx, new WeakReference<>(activity), false)).start();
     }
 
-    private static void checkAndNotify(Context appCtx, WeakReference<Activity> actRef) {
+    private static void checkAndNotify(Context appCtx, WeakReference<Activity> actRef, boolean manual) {
         try {
             long installedCode = getInstalledVersionCode(appCtx);
             int urlsId = appCtx.getResources().getIdentifier(
                     "update_urls", "array", appCtx.getPackageName());
-            if (urlsId == 0) return;
+            if (urlsId == 0) {
+                if (manual) showToast(appCtx, "Gagal memeriksa pembaruan");
+                return;
+            }
 
             String[] urls = appCtx.getResources().getStringArray(urlsId);
             String jsonText = null;
@@ -75,7 +86,11 @@ public final class UpdateStatusNotifier {
                 jsonText = fetchUrl(urlStr);
                 if (jsonText != null && !jsonText.isEmpty()) break;
             }
-            if (jsonText == null || !sEnabled) return;
+            if (jsonText == null) {
+                if (manual) showToast(appCtx, "Gagal memeriksa pembaruan. Periksa koneksi internet.");
+                return;
+            }
+            if (!manual && !sEnabled) return;
 
             JSONObject root = new JSONObject(jsonText);
             long bestCode = root.optLong("versionCode", 0);
@@ -105,44 +120,70 @@ public final class UpdateStatusNotifier {
                 }
             }
 
-            if (!sEnabled || bestCode <= installedCode) return;
+            if (bestCode <= installedCode) {
+                if (manual) showToast(appCtx, "YouTube Modwanz sudah versi terbaru");
+                return;
+            }
+            if (!manual && !sEnabled) return;
 
             final String versionLabel = bestName.isEmpty() ? String.valueOf(bestCode) : bestName;
             final String changelogText = notes.toString();
 
-            showNotification(appCtx, versionLabel);
+            if (!manual || sEnabled) {
+                showNotification(appCtx, versionLabel);
+            }
             MAIN.post(() -> {
-                if (!sEnabled) {
+                if (!manual && !sEnabled) {
                     cancelNotification(appCtx);
                     return;
                 }
                 showPopup(actRef.get(), appCtx, versionLabel, changelogText);
             });
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            if (manual) showToast(appCtx, "Gagal memeriksa pembaruan");
         }
     }
 
     private static void showPopup(Activity activity, Context appCtx, String versionLabel, String changelog) {
         dismissPopup();
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            AppUpdatePresenter.instance(appCtx).start(true);
+            openModwanzManager(appCtx);
             return;
         }
-        String message = "Versi baru " + versionLabel + " tersedia.";
+        String message = "Versi baru " + versionLabel + " tersedia.\nUpdate melalui aplikasi Modwanz.";
         if (changelog != null && !changelog.isEmpty()) {
             message += "\n\n" + changelog;
         }
         AlertDialog dialog = new AlertDialog.Builder(activity)
                 .setTitle("Pembaruan tersedia")
                 .setMessage(message)
-                .setPositiveButton("Perbarui sekarang", (d, w) -> {
+                .setPositiveButton("Perbarui di Modwanz", (d, w) -> {
                     d.dismiss();
-                    AppUpdatePresenter.instance(activity).start(true);
+                    openModwanzManager(activity);
                 })
                 .setNegativeButton("Nanti", (d, w) -> d.dismiss())
                 .create();
         sActiveDialog = new WeakReference<>(dialog);
         dialog.show();
+    }
+
+    public static void openModwanzManager(Context ctx) {
+        try {
+            Intent launch = ctx.getPackageManager().getLaunchIntentForPackage(MODWANZ_PACKAGE);
+            if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                ctx.startActivity(launch);
+                return;
+            }
+        } catch (Exception ignored) {
+        }
+        showToast(ctx.getApplicationContext(), "Aplikasi Modwanz belum terpasang");
+        try {
+            Intent web = new Intent(Intent.ACTION_VIEW, Uri.parse(MODWANZ_FALLBACK_URL));
+            web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(web);
+        } catch (Exception ignored) {
+        }
     }
 
     public static void dismissPopup() {
@@ -171,14 +212,14 @@ public final class UpdateStatusNotifier {
         int iconId = appCtx.getResources().getIdentifier("app_icon", "mipmap", appCtx.getPackageName());
         if (iconId == 0) iconId = appCtx.getApplicationInfo().icon;
 
-        Intent launch = appCtx.getPackageManager().getLaunchIntentForPackage(appCtx.getPackageName());
-        PendingIntent pi = null;
-        if (launch != null) {
-            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            int flags = PendingIntent.FLAG_UPDATE_CURRENT
-                    | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
-            pi = PendingIntent.getActivity(appCtx, NOTIFICATION_ID, launch, flags);
+        Intent launch = appCtx.getPackageManager().getLaunchIntentForPackage(MODWANZ_PACKAGE);
+        if (launch == null) {
+            launch = new Intent(Intent.ACTION_VIEW, Uri.parse(MODWANZ_FALLBACK_URL));
         }
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT
+                | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
+        PendingIntent pi = PendingIntent.getActivity(appCtx, NOTIFICATION_ID, launch, flags);
 
         Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? new Notification.Builder(appCtx, CHANNEL_ID)
@@ -186,12 +227,9 @@ public final class UpdateStatusNotifier {
 
         builder.setSmallIcon(iconId)
                 .setContentTitle("Pembaruan YouTube Modwanz tersedia")
-                .setContentText("Versi " + versionLabel + " siap diunduh")
-                .setAutoCancel(true);
-
-        if (pi != null) {
-            builder.setContentIntent(pi);
-        }
+                .setContentText("Versi " + versionLabel + " — Ketuk untuk buka Modwanz")
+                .setAutoCancel(true)
+                .setContentIntent(pi);
 
         try {
             nm.notify(NOTIFICATION_ID, builder.build());
@@ -204,6 +242,10 @@ public final class UpdateStatusNotifier {
         if (nm != null) {
             nm.cancel(NOTIFICATION_ID);
         }
+    }
+
+    private static void showToast(Context appCtx, String msg) {
+        MAIN.post(() -> Toast.makeText(appCtx, msg, Toast.LENGTH_SHORT).show());
     }
 
     private static long getInstalledVersionCode(Context ctx) throws PackageManager.NameNotFoundException {

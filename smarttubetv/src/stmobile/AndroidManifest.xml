@@ -309,4 +309,7 @@
 
     </application>
 
+    <queries>
+        <package android:name="com.modwanz.manager" />
+    </queries>
 </manifest>
