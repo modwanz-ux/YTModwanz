@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="update_urls">
-        <item>https://raw.githubusercontent.com/modwanz-ux/ytmodwanz/main/update.json</item>
+        <item>https://github.com/modwanz-ux/ytmodwanz/releases/latest/download/ytmodwanz.json</item>
+        <item>https://github.com/modwanz-ux/ytmodwanz/releases/download/latest/ytmodwanz.json</item>
     </string-array>
 </resources>
