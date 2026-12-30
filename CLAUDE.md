@@ -1,7 +1,7 @@
 # NewTube — Claude Code context
 
 NewTube is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
-`io.github.aleixrodriala.arc` (brand-neutral so a rename never touches the
+`com.modwanz.youtube` (brand-neutral so a rename never touches the
 package; "arc" = the arch-"n" launcher mark), single product flavor `stmobile`,
 touch UI in
 `smarttubetv/src/stmobile/`, playback on **androidx.media3 1.10.1** (Cronet media

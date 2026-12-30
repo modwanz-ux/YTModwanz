@@ -1233,7 +1233,7 @@ The mobile-network round: fixes for playback dying on carrier (LTE/5G)
 connections, plus smarter audio-language selection and error recovery.
 
 > **Note:** starting with this release the application ID changed to
-> `io.github.aleixrodriala.arc`, so upgrading from an older build requires a
+> `com.modwanz.youtube`, so upgrading from an older build requires a
 > one-time uninstall/reinstall.
 
 ### Playback on mobile networks

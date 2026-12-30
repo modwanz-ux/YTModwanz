@@ -48,7 +48,7 @@ No client, credential, visitor-source, or token policy was changed in this round
 
 ## Controlled matrix
 
-Pixel 9, Android app `io.github.aleixrodriala.arc`, debug arm64 build, Media3
+Pixel 9, Android app `com.modwanz.youtube`, debug arm64 build, Media3
 1.10.1, cellular 5G, thermal status 0 at checks. Only the Pixel was targeted.
 Three fixed video IDs: `Fo89b8zAIE4`, `u_vnA6nlDvs`, `yi0PiY1i3XU`.
 Both arms requested **t=1s** to avoid different saved-history positions. Media

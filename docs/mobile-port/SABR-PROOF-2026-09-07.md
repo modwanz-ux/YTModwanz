@@ -88,7 +88,7 @@ account data were retained. Cleanup and opt-out verification are recorded below.
 
 - A device invocation without `allow_network_proof=true` skipped the live test
   before setup/requests (`pixel-opt-out.log`, assumption status `-4`).
-- Temporary `io.github.aleixrodriala.arc.test` was uninstalled after testing;
+- Temporary `com.modwanz.youtube.test` was uninstalled after testing;
   its rebuildable local APK/source remain. The main package is still installed,
   its checksum is unchanged, and no PiP task remains. NewTube was left stopped
   so this failed probe cannot leave background playback/recovery running.

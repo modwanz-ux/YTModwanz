@@ -232,7 +232,7 @@ android {
                 // OAuth state. All manifest authorities already interpolate ${applicationId}, so they
                 // follow the suffix automatically. When the release keystore IS present this branch
                 // is skipped and debug keeps replacing release in place, exactly as before.
-                applicationIdSuffix ".debug"
+                // applicationIdSuffix ".debug"
             }
         }
         benchmark {
@@ -245,7 +245,7 @@ android {
             // Match the existing debug install identity; never require uninstalling user data.
             signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
             if (!keystorePropertiesFile.exists()) {
-                applicationIdSuffix ".debug"
+                // applicationIdSuffix ".debug"
             } else if (project.hasProperty('sideBySide')) {
                 // Device checks on the owner's phone (-PsideBySide): its own app id, data and (no)
                 // account next to the daily driver, so a test never plays on his account.
@@ -307,7 +307,7 @@ android {
             // package name never has to change if the app is ever renamed — "arc" ties to the
             // arch-"n" launcher mark (Catalan for "arch"). This ID is permanent once released;
             // do not couple it to the marketing name. See docs/gtm + the legal-risk memo.
-            applicationId "io.github.aleixrodriala.arc"
+            applicationId "com.modwanz.youtube"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
             // NewTube versions independently of upstream SmartTube (defaultConfig carries the

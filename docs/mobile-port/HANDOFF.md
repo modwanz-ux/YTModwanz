@@ -213,7 +213,7 @@ never did, so none of this was visible before.
 **Debugging pitfalls that cost real time tonight (all reusable):**
 - `adb install -r` can print "Success" while installing a DIFFERENT package —
   the appId was renamed mid-session (`301a936`, com.newtube.app →
-  io.github.aleixrodriala.arc) and every install/launch/dumpsys kept targeting
+  com.modwanz.youtube) and every install/launch/dumpsys kept targeting
   the old id, silently testing a stale build twice. ALWAYS verify
   `dumpsys package <id> | grep lastUpdateTime` (and md5 of `pm path` base.apk
   vs the local file) after installing; `monkey -p <old-id>` happily launches
@@ -239,7 +239,7 @@ never did, so none of this was visible before.
 ## 9. Second Pixel-9 round (2026-07-12 evening) — DVR/FGS/PiP verified, network-wedge post-mortem
 
 Same build as §8 (1.3.0 + pot fixes, installed 21:33). Serial `4A120DLAQ0049N`,
-package `io.github.aleixrodriala.arc`.
+package `com.modwanz.youtube`.
 
 **Live DVR (X4VbdwhkE10, ~2h16m window, real 5G): PASS.** 18+ min continuous
 soak — DASH manifest refresh every ~2 s, all HTTP 200 with `/pot/`, zero
@@ -453,7 +453,7 @@ Other rig facts worth keeping:
   (`pm list packages -U`). Buckets refresh lazily, so a mid-run sample reads 0 -
   compare whole runs, not phases.
 - `am start -a android.intent.action.VIEW -d <watch url>` opens the REAL YouTube
-  app on a Play-services AVD. Always pass `-p io.github.aleixrodriala.arc`.
+  app on a Play-services AVD. Always pass `-p com.modwanz.youtube`.
 - `pgrep -f <script>` inside a wrapper whose own command line contains that
   string matches ITSELF - a wait loop built on it never terminates. Cost ~15 min.
 - Reproducing the long-buffering rescue: open throttled (`throttle_kbps 250`),
@@ -1607,7 +1607,7 @@ Results are in STATUS (top section). This is the method, the traps and the lines
 ### Rig and method
 - **Time only release builds, compiled.** Install in place (`keystore.properties` signs every
   build type with the release key, so debug/release replace each other without wiping the
-  signed-in data), then `cmd package compile -m speed-profile -f io.github.aleixrodriala.arc`.
+  signed-in data), then `cmd package compile -m speed-profile -f com.modwanz.youtube`.
   A debug build runs with `compilation-filter=run-from-apk`: pure-Java Brotli + JsonPath made
   the cold VISIONOS parse 1.3 s instead of 25-60 ms, and V8 warm-up 2.4 s instead of
   0.15-0.26 s. Debug builds are for the extra NetPath lines (track selection, chunk loads,
@@ -2041,7 +2041,7 @@ them human-paced; `psum.py runs/base runs/<label>` gives median/p90 and deltas; 
 frame -> READY, and whether the title was opened before, i.e. a resume); `benchlib.py` holds the
 device helpers and the input guard. r3d checks: `r3dlte.py`, `resume.py`; wall: `botwall_pixel.py`.
 ```bash
-px install -r 'C:\Temp\newtube\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f io.github.aleixrodriala.arc
+px install -r 'C:\Temp\newtube\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f com.modwanz.youtube
 ./runall.sh candA; python3 pbench.py --suite chain --label candA --hops 16 --fresh     # Wi-Fi
 px shell svc wifi disable; ./runall.sh candA; px shell svc wifi enable                 # LTE
 python3 psum.py runs/base runs/candA

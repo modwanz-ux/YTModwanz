@@ -1409,7 +1409,7 @@ it models handshake cost, not steady-state RTT. Per-app byte accounting works
 via `dumpsys netstats detail --uid` summing `rb=`, but its buckets only refresh
 lazily, so sub-phase splits within one run are not reliable — compare whole runs.
 `am start -a VIEW -d <url>` opens the REAL YouTube app on a Play-image AVD; pass
-`-p io.github.aleixrodriala.arc`.
+`-p com.modwanz.youtube`.
 
 **Not measured, stated honestly:** the bandwidth-contention fixes are
 code-verified and functionally verified (thumbnails all render; no blank cards),

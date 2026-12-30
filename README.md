@@ -124,7 +124,7 @@ YouTube app.
 | Older x86 devices and emulators | `NewTube_<version>_x86.apk` |
 
 - **Requires Android 7.0 or newer.** NewTube has its own package name
-  (`io.github.aleixrodriala.arc`), so it installs next to SmartTube or the YouTube app.
+  (`com.modwanz.youtube`), so it installs next to SmartTube or the YouTube app.
 - **Updates:** with [Obtainium](https://obtainium.imranr.dev), choose *Add app* and paste
   `https://github.com/aleixrodriala/newtube`, or install a newer APK over the old one. NewTube
   also checks for new versions itself and offers them in the app.

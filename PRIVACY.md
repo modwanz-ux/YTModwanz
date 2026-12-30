@@ -3,7 +3,7 @@
 **Last updated:** July 12, 2026
 
 This Privacy Policy applies to **NewTube**, an open-source YouTube client for
-Android phones (package ID `io.github.aleixrodriala.arc`). NewTube is an
+Android phones (package ID `com.modwanz.youtube`). NewTube is an
 independent, unofficial fork of SmartTube. It is not affiliated with Google,
 YouTube, or SmartTube's developer.
 
