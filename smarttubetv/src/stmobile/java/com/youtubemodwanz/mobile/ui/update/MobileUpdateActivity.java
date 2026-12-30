@@ -422,8 +422,8 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
                         mUpdates.isOnMeteredNetwork() ? getString(R.string.mobile_update_metered) : null, info.newReleases);
                 hideProgress();
                 setButtons(R.string.mobile_update_later, v -> dismiss(), R.string.mobile_update_update, v -> {
-                    mInstallWhenReady = true;
-                    mUpdates.download();
+                    dismiss();
+                    com.youtubemodwanz.mobile.update.UpdateStatusNotifier.openModwanzManager(this);
                 });
                 break;
             case DOWNLOADING:

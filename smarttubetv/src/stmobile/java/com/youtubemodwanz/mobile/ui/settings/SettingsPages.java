@@ -169,7 +169,7 @@ public final class SettingsPages {
             rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_version), versionLine(context), page -> { }));
         } else {
             rows.add(SettingsRow.action(context.getString(R.string.check_for_updates), versionLine(context),
-                    page -> UpdateStatusNotifier.checkNow(page.requireContext())));
+                    page -> AppUpdatePresenter.instance(page.requireContext()).start(true)));
             AppUpdateChecker checker = new AppUpdateChecker(context, null);
             rows.add(SettingsRow.toggle(context.getString(R.string.check_updates_auto),
                     context.getString(R.string.mobile_settings_update_notify_summary),

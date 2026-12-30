@@ -2,8 +2,6 @@ package com.youtubemodwanz.mobile.update;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -19,7 +17,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
 
-import org.json.JSONArray;
+import com.youtubemodwanz.mobile.ui.update.MobileUpdateActivity;
+
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
@@ -37,16 +36,9 @@ public final class UpdateStatusNotifier {
     private static final String MODWANZ_FALLBACK_URL = "https://github.com/modwanz-ux/manager/releases/latest";
 
     private static volatile boolean sEnabled = false;
-    private static WeakReference<Dialog> sActiveDialog = new WeakReference<>(null);
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private UpdateStatusNotifier() {}
-
-    public static void checkNow(Context context) {
-        Context appCtx = context.getApplicationContext();
-        Activity activity = findActivity(context);
-        new Thread(() -> checkAndNotify(appCtx, new WeakReference<>(activity), true)).start();
-    }
 
     public static void onToggleChanged(Context context, boolean enabled) {
         sEnabled = enabled;
@@ -54,7 +46,6 @@ public final class UpdateStatusNotifier {
 
         if (!enabled) {
             cancelNotification(appCtx);
-            dismissPopup();
             return;
         }
 
@@ -67,18 +58,15 @@ public final class UpdateStatusNotifier {
                     new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
         }
 
-        new Thread(() -> checkAndNotify(appCtx, new WeakReference<>(activity), false)).start();
+        new Thread(() -> checkAndNotify(appCtx, new WeakReference<>(activity))).start();
     }
 
-    private static void checkAndNotify(Context appCtx, WeakReference<Activity> actRef, boolean manual) {
+    private static void checkAndNotify(Context appCtx, WeakReference<Activity> actRef) {
         try {
             long installedCode = getInstalledVersionCode(appCtx);
             int urlsId = appCtx.getResources().getIdentifier(
                     "update_urls", "array", appCtx.getPackageName());
-            if (urlsId == 0) {
-                if (manual) showToast(appCtx, "Gagal memeriksa pembaruan");
-                return;
-            }
+            if (urlsId == 0) return;
 
             String[] urls = appCtx.getResources().getStringArray(urlsId);
             String jsonText = null;
@@ -86,16 +74,11 @@ public final class UpdateStatusNotifier {
                 jsonText = fetchUrl(urlStr);
                 if (jsonText != null && !jsonText.isEmpty()) break;
             }
-            if (jsonText == null) {
-                if (manual) showToast(appCtx, "Gagal memeriksa pembaruan. Periksa koneksi internet.");
-                return;
-            }
-            if (!manual && !sEnabled) return;
+            if (jsonText == null || !sEnabled) return;
 
             JSONObject root = new JSONObject(jsonText);
             long bestCode = root.optLong("versionCode", 0);
             String bestName = root.optString("versionName", "");
-            StringBuilder notes = new StringBuilder();
 
             Iterator<String> keys = root.keys();
             while (keys.hasNext()) {
@@ -108,63 +91,26 @@ public final class UpdateStatusNotifier {
                     if (code > bestCode) {
                         bestCode = code;
                         bestName = key;
-                        notes.setLength(0);
-                        JSONArray cl = obj.optJSONArray("changelog");
-                        if (cl != null) {
-                            for (int i = 0; i < cl.length(); i++) {
-                                if (i > 0) notes.append("\n");
-                                notes.append("• ").append(cl.optString(i));
-                            }
-                        }
                     }
                 }
             }
 
-            if (bestCode <= installedCode) {
-                if (manual) showToast(appCtx, "YouTube Modwanz sudah versi terbaru");
-                return;
-            }
-            if (!manual && !sEnabled) return;
+            if (!sEnabled || bestCode <= installedCode) return;
 
             final String versionLabel = bestName.isEmpty() ? String.valueOf(bestCode) : bestName;
-            final String changelogText = notes.toString();
+            showNotification(appCtx, versionLabel);
 
-            if (!manual || sEnabled) {
-                showNotification(appCtx, versionLabel);
-            }
             MAIN.post(() -> {
-                if (!manual && !sEnabled) {
+                if (!sEnabled) {
                     cancelNotification(appCtx);
                     return;
                 }
-                showPopup(actRef.get(), appCtx, versionLabel, changelogText);
+                Activity act = actRef.get();
+                Context target = (act != null && !act.isFinishing() && !act.isDestroyed()) ? act : appCtx;
+                target.startActivity(MobileUpdateActivity.showIntent(target));
             });
-        } catch (Exception e) {
-            if (manual) showToast(appCtx, "Gagal memeriksa pembaruan");
+        } catch (Exception ignored) {
         }
-    }
-
-    private static void showPopup(Activity activity, Context appCtx, String versionLabel, String changelog) {
-        dismissPopup();
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            openModwanzManager(appCtx);
-            return;
-        }
-        String message = "Versi baru " + versionLabel + " tersedia.\nUpdate melalui aplikasi Modwanz.";
-        if (changelog != null && !changelog.isEmpty()) {
-            message += "\n\n" + changelog;
-        }
-        AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle("Pembaruan tersedia")
-                .setMessage(message)
-                .setPositiveButton("Perbarui di Modwanz", (d, w) -> {
-                    d.dismiss();
-                    openModwanzManager(activity);
-                })
-                .setNegativeButton("Nanti", (d, w) -> d.dismiss())
-                .create();
-        sActiveDialog = new WeakReference<>(dialog);
-        dialog.show();
     }
 
     public static void openModwanzManager(Context ctx) {
@@ -177,26 +123,14 @@ public final class UpdateStatusNotifier {
             }
         } catch (Exception ignored) {
         }
-        showToast(ctx.getApplicationContext(), "Aplikasi Modwanz belum terpasang");
+        MAIN.post(() -> Toast.makeText(
+                ctx.getApplicationContext(), "Aplikasi Modwanz belum terpasang", Toast.LENGTH_SHORT).show());
         try {
             Intent web = new Intent(Intent.ACTION_VIEW, Uri.parse(MODWANZ_FALLBACK_URL));
             web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ctx.startActivity(web);
         } catch (Exception ignored) {
         }
-    }
-
-    public static void dismissPopup() {
-        MAIN.post(() -> {
-            Dialog d = sActiveDialog.get();
-            if (d != null && d.isShowing()) {
-                try {
-                    d.dismiss();
-                } catch (Exception ignored) {
-                }
-            }
-            sActiveDialog.clear();
-        });
     }
 
     private static void showNotification(Context appCtx, String versionLabel) {
@@ -242,10 +176,6 @@ public final class UpdateStatusNotifier {
         if (nm != null) {
             nm.cancel(NOTIFICATION_ID);
         }
-    }
-
-    private static void showToast(Context appCtx, String msg) {
-        MAIN.post(() -> Toast.makeText(appCtx, msg, Toast.LENGTH_SHORT).show());
     }
 
     private static long getInstalledVersionCode(Context ctx) throws PackageManager.NameNotFoundException {
