@@ -4,7 +4,7 @@
   pages - the Home feed's empty state (activity_mobile_browse.xml, mobile_error_container) with
   the same icon, type and Try again button. Shown over the grid's area with the grid GONE; it
   does not consume touches, so pull-to-refresh still reaches the SwipeRefreshLayout beneath.
-  Driven by com.newtube.mobile.ui.channel.PageLoadState.
+  Driven by com.youtubemodwanz.mobile.ui.channel.PageLoadState.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/mobile_page_load_state"

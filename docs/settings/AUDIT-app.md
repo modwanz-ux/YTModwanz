@@ -25,9 +25,9 @@ and exit-shortcut rows).
 | ADU | common/.../common/utils/AppDialogUtil.java |
 | VSC | common/.../models/playback/controllers/VideoStateController.java |
 | MA | common/.../common/misc/MotherActivity.java |
-| MBA | smarttubetv/src/stmobile/java/com/newtube/mobile/ui/browse/MobileBrowseActivity.java |
-| MPA | smarttubetv/src/stmobile/java/com/newtube/mobile/ui/playback/MobilePlaybackActivity.java |
-| MMA | smarttubetv/src/stmobile/java/com/newtube/mobile/MobileMainApplication.java |
+| MBA | smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/ui/browse/MobileBrowseActivity.java |
+| MPA | smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/ui/playback/MobilePlaybackActivity.java |
+| MMA | smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/MobileMainApplication.java |
 | MGO | MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/models/impl/mediagroup/MediaGroupOptions.kt |
 | BMG | MediaServiceCore/youtubeapi/.../common/models/impl/mediagroup/BaseMediaGroup.kt |
 
@@ -276,7 +276,7 @@ Two entry points share `AccountSettingsPresenter` (a singleton):
 |---|---|---|---|---|---|---|
 | Check for updates (desc "YouTube Modwanz <version>"). On `-Pfdroid` builds this row is just the version line and does nothing | `AppUpdatePresenter.start(true)` -> `PhoneUpdates.showUpdateScreen` | — | MMA hooks (`setPhoneUpdates`) | LIVE | Looks for a newer YouTube Modwanz. | |
 | Notify about updates (switch; hidden on F-Droid builds) | `AppUpdateChecker#isUpdateCheckEnabled` / `#setUpdateCheckEnabled` (minIntervalMs > 0) | on | `AppUpdates`:192 (automatic checks), `AppUpdates`:464 (the You badge) | LIVE | Tells you when an update is out. | |
-| Source code (desc "github.com/aleixrodriala/newtube") | `Utils.openLinkExt` | — | — | LIVE | Opens the repository. | |
+| Source code (desc "github.com/aleixrodriala/youtubemodwanz") | `Utils.openLinkExt` | — | — | LIVE | Opens the repository. | |
 | License (desc "MIT") | `Utils.openLinkExt` | — | — | LIVE | Opens the licence. | |
 | Send diagnostic log (desc "For bug reports. Includes the videos and channels you opened; passwords and sign-in tokens are removed") | `DiagnosticLog.share` | — | `DiagnosticLog.start` in MMA | LIVE | Shares recent app logs for a bug report. | |
 | Star YouTube Modwanz on GitHub *[stmobile]* (desc "Free and open source. A star helps others find it") | `AboutShareRows` | — | — | LIVE | Opens the repo to star it. | |

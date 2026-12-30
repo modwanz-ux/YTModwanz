@@ -75,7 +75,7 @@
             android:lineHeight="16sp"
             tools:text="\@author • 2 days ago" />
 
-        <com.newtube.mobile.ui.playback.CommentTextView
+        <com.youtubemodwanz.mobile.ui.playback.CommentTextView
             android:id="@+id/comment_message"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

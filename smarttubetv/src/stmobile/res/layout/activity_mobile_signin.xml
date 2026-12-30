@@ -22,14 +22,14 @@
     android:id="@+id/mobile_signin_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/newtubeColorBackground"
+    android:background="?attr/youtubemodwanzColorBackground"
     android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/mobile_signin_toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/mobile_title_bar_height"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/youtubemodwanzColorBackground"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 

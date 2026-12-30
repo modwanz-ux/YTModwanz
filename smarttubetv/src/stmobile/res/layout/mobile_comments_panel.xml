@@ -10,7 +10,7 @@
               a thin progress line for a sort switch, then the two pages: the comments list and
               the replies page, which slide past each other on Material's shared X axis.
 -->
-<com.newtube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.youtubemodwanz.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_comments_panel"
@@ -30,7 +30,7 @@
         android:id="@+id/comments_sheet"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/youtubemodwanzColorBackground"
         android:clickable="true"
         android:focusable="false"
         android:orientation="vertical">
@@ -201,4 +201,4 @@
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.playback.CommentsPanelLayout>
+</com.youtubemodwanz.mobile.ui.playback.CommentsPanelLayout>

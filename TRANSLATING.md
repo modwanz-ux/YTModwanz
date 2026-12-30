@@ -1,6 +1,6 @@
 # Translating YouTube Modwanz
 
-YouTube Modwanz is translated on **Weblate**: https://hosted.weblate.org/projects/newtube/
+YouTube Modwanz is translated on **Weblate**: https://hosted.weblate.org/projects/youtubemodwanz/
 You translate in the browser. Weblate collects the work and opens a pull request in this repository,
 and merged translations ship in the next release.
 
@@ -32,12 +32,12 @@ marked read-only on Weblate, so you can skip them.
 ## Trying your translation
 
 Merged translations ship in the next release, and every release is on the
-[releases page](https://github.com/aleixrodriala/newtube/releases). Questions are welcome on the
+[releases page](https://github.com/aleixrodriala/youtubemodwanz/releases). Questions are welcome on the
 [Discord](https://discord.gg/xu3v6euSHq).
 
 To have your language added, start it on Weblate ("Start new translation"). If you think a string
 is unclear or wrong in English, comment on it on Weblate, or
-[open an issue](https://github.com/aleixrodriala/newtube/issues/new/choose).
+[open an issue](https://github.com/aleixrodriala/youtubemodwanz/issues/new/choose).
 
 ## For developers
 

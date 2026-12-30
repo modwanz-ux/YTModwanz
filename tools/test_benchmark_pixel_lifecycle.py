@@ -25,7 +25,7 @@ SPEC.loader.exec_module(BENCHMARK)
 SERIAL = 'host-only-no-device'
 TARGET = 'com.modwanz.youtube'
 APK_HASH = '7' * 64
-PROFILE = ('HSPLcom/newtube/mobile/player/Media3PlayerController;->getPositionMs()J\n'
+PROFILE = ('HSPLcom/youtubemodwanz/mobile/player/Media3PlayerController;->getPositionMs()J\n'
            'Landroidx/media3/exoplayer/ExoPlayer;\n')
 
 

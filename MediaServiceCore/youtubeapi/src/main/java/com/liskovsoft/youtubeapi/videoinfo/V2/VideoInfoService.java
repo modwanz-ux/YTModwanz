@@ -4541,7 +4541,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
      */
     private SourceWinnerHint.Prefs winnerHintPrefs() {
         return new SourceWinnerHint.Prefs() {
-            private static final String KEY = "newtube_player_winner_source";
+            private static final String KEY = "youtubemodwanz_player_winner_source";
 
             @Override
             public String get() {

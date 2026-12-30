@@ -5,7 +5,7 @@
      EMPTY grid - never over content (returning to already-loaded content stays instant).
      NEWTUBE(feed-avatars): the avatar circles (tag "avatar") show where the cards have one, on
      Home and Subscriptions (MobileBrowseActivity.setSkeletonAvatars). -->
-<com.newtube.mobile.ui.common.ShimmerLinearLayout
+<com.youtubemodwanz.mobile.ui.common.ShimmerLinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_feed_skeleton"
@@ -49,4 +49,4 @@
         </LinearLayout>
     </LinearLayout>
 
-</com.newtube.mobile.ui.common.ShimmerLinearLayout>
+</com.youtubemodwanz.mobile.ui.common.ShimmerLinearLayout>

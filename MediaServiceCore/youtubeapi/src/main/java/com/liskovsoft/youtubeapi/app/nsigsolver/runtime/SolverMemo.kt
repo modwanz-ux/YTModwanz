@@ -12,7 +12,7 @@ import com.liskovsoft.youtubeapi.app.nsigsolver.provider.JsChallengeRequest
  * script and V8 evaluates all of it again before the 2-3 challenges of an answer are solved: 206-240
  * ms on every TV_TIZEN / WEB_EMBED / MWEB answer on the Pixel 9, on the critical path, whatever the
  * number of challenges (netbench ttff-analysis.md 3.1: `stdinKb` 3783-3790 and `solveMs` 105-249 on
- * all 130 `v8-run` lines). The memo evaluates a player once per runtime (newtube.memo.js) and later
+ * all 130 `v8-run` lines). The memo evaluates a player once per runtime (youtubemodwanz.memo.js) and later
  * solves send only their challenges.
  *
  * It fails closed: a wrong n throttles or 403s the media. A player's kept solvers answer nothing
@@ -52,7 +52,7 @@ internal class SolverMemo {
     // was checked, and a later load of different code under the same URL is refused ([matchesCheck]).
     private val verified = HashMap<String, Long>()
     private val rejected = HashSet<String>()
-    // Per runtime. slotUrl: the player newtube.memo.js holds (set when a load starts, so a failed load
+    // Per runtime. slotUrl: the player youtubemodwanz.memo.js holds (set when a load starts, so a failed load
     // is still known to occupy it); loadedUrl: that player, once its load finished and may answer.
     private var slotUrl: String? = null
     private var loadedUrl: String? = null
@@ -188,7 +188,7 @@ internal class SolverMemo {
     @Synchronized
     fun holdsSlot(playerUrl: String): Boolean = slotUrl == playerUrl
 
-    /** The runtime's newtube.memo.js slot was emptied (__ntDrop; the staged code stays). */
+    /** The runtime's youtubemodwanz.memo.js slot was emptied (__ntDrop; the staged code stays). */
     @Synchronized
     fun onSlotDropped() {
         slotUrl = null
@@ -225,7 +225,7 @@ internal class SolverMemo {
         const val LABEL_MISS = "miss"
         const val LABEL_OFF = "off"
 
-        const val SHIM_FILE = "nsigsolver/newtube.memo.js"
+        const val SHIM_FILE = "nsigsolver/youtubemodwanz.memo.js"
         const val DROP_STDIN = "__ntDrop();"
 
         private val gson = Gson()

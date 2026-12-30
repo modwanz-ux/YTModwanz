@@ -24,7 +24,7 @@ Pills and chips are translucent white, so they keep their contrast on black with
 
 ## How
 
-- The page colours are theme attributes (`res/values/attrs_mobile.xml`: `newtubeColorBackground`,
+- The page colours are theme attributes (`res/values/attrs_mobile.xml`: `youtubemodwanzColorBackground`,
   `…NavigationBar`, `…BackgroundScrim`, `…Field`, `…Surface`, `…Card`, `…CommentParent`).
   `Theme.YouTube Modwanz` sets them to the light/dark `@color` tokens; `ThemeOverlay.YouTube Modwanz.PureBlack`
   replaces them. Layouts, drawables, theme items (`windowBackground`, `colorSurface`, the

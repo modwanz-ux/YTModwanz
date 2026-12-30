@@ -85,7 +85,7 @@
          recreates an ordinary screen (Browse and Settings keep their state across it), and the
          player re-colours its watch page in place so the video never stops. -->
     <application
-        android:name="com.newtube.mobile.MobileMainApplication"
+        android:name="com.youtubemodwanz.mobile.MobileMainApplication"
         android:theme="@style/Theme.NewTube"
         tools:replace="android:name,android:theme">
 
@@ -103,7 +103,7 @@
             tools:replace="android:launchMode,android:configChanges" />
 
         <activity
-            android:name="com.newtube.mobile.ui.browse.MobileBrowseActivity"
+            android:name="com.youtubemodwanz.mobile.ui.browse.MobileBrowseActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -122,7 +122,7 @@
           (portrait-only on Pixel) never rotated. MobilePlaybackActivity.FREE_ORIENTATION.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.playback.MobilePlaybackActivity"
+            android:name="com.youtubemodwanz.mobile.ui.playback.MobilePlaybackActivity"
             android:enableOnBackInvokedCallback="true"
             tools:targetApi="33"
             android:exported="false"
@@ -140,7 +140,7 @@
           survives backgrounding / screen-off on API 34+.
         -->
         <service
-            android:name="com.newtube.mobile.ui.playback.MobilePlaybackService"
+            android:name="com.youtubemodwanz.mobile.ui.playback.MobilePlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -152,7 +152,7 @@
           (first startForeground reached from the foreground; API 31+ rejection tolerated).
         -->
         <service
-            android:name="com.newtube.mobile.casting.CastSessionService"
+            android:name="com.youtubemodwanz.mobile.casting.CastSessionService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -163,14 +163,14 @@
           onStartCommand, stopped when the queue is empty.
         -->
         <service
-            android:name="com.newtube.mobile.downloads.MobileDownloadService"
+            android:name="com.youtubemodwanz.mobile.downloads.MobileDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
         <!-- NEWTUBE(update-flow): holds the app in the foreground while an update APK downloads,
              so leaving the app doesn't cut the transfer (UpdateDownloadService). -->
         <service
-            android:name="com.newtube.mobile.update.UpdateDownloadService"
+            android:name="com.youtubemodwanz.mobile.update.UpdateDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
@@ -182,7 +182,7 @@
           closures captured by it) would otherwise be lost on a config change.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.dialog.MobileAppDialogActivity"
+            android:name="com.youtubemodwanz.mobile.ui.dialog.MobileAppDialogActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -196,7 +196,7 @@
           configChanges: a rotation keeps the sheet (the download state lives in AppUpdates).
         -->
         <activity
-            android:name="com.newtube.mobile.ui.update.MobileUpdateActivity"
+            android:name="com.youtubemodwanz.mobile.ui.update.MobileUpdateActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -210,7 +210,7 @@
           content (and the presenter's in-flight Rx load) instead of recreating the screen.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.channel.MobileChannelUploadsActivity"
+            android:name="com.youtubemodwanz.mobile.ui.channel.MobileChannelUploadsActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -218,7 +218,7 @@
             android:theme="@style/Theme.NewTube" />
 
         <activity
-            android:name="com.newtube.mobile.ui.channel.MobileChannelActivity"
+            android:name="com.youtubemodwanz.mobile.ui.channel.MobileChannelActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -233,7 +233,7 @@
           keyboard is up while typing a query.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.search.MobileSearchActivity"
+            android:name="com.youtubemodwanz.mobile.ui.search.MobileSearchActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -249,7 +249,7 @@
           and the already-rendered code/QR instead of restarting the whole sign-in flow.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.signin.MobileSignInActivity"
+            android:name="com.youtubemodwanz.mobile.ui.signin.MobileSignInActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -262,7 +262,7 @@
           behind the tab. Started on approval hand-off, stopped on success/error/exit.
         -->
         <service
-            android:name="com.newtube.mobile.ui.signin.MobileSignInKeepaliveService"
+            android:name="com.youtubemodwanz.mobile.ui.signin.MobileSignInKeepaliveService"
             android:exported="false"
             android:foregroundServiceType="shortService" />
 
@@ -273,7 +273,7 @@
           web page. Translucent dialog theme avoids a black flash on this finish-in-onCreate screen.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.webbrowser.MobileWebBrowserActivity"
+            android:name="com.youtubemodwanz.mobile.ui.webbrowser.MobileWebBrowserActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -287,12 +287,12 @@
           pairing-code Rx subscription and the already-rendered code.
         -->
         <!--
-          Phone Settings (issue #2): the settings tree of com.newtube.mobile.ui.settings, one page
+          Phone Settings (issue #2): the settings tree of com.youtubemodwanz.mobile.ui.settings, one page
           at a time. Same shared task and configChanges as the other touch screens (a theme switch
           recreates it through MobileActivity.checkTheme, landing on the same page).
         -->
         <activity
-            android:name="com.newtube.mobile.ui.settings.MobileSettingsActivity"
+            android:name="com.youtubemodwanz.mobile.ui.settings.MobileSettingsActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -300,7 +300,7 @@
             android:theme="@style/Theme.NewTube" />
 
         <activity
-            android:name="com.newtube.mobile.ui.adddevice.MobileAddDeviceActivity"
+            android:name="com.youtubemodwanz.mobile.ui.adddevice.MobileAddDeviceActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"

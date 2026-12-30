@@ -15,7 +15,7 @@ Scope: every row the phone shows on **Settings > Player** (`PlayerSettingsPresen
 
 **Path shorthand used in the tables.**
 - `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`
-- `mobile/…/` = `smarttubetv/src/stmobile/java/com/newtube/mobile/`
+- `mobile/…/` = `smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/`
 - `ctrl/` = `common/…/app/models/playback/controllers/`
 - `MSC/…/` = `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/`
 - `SM/…/` = `SharedModules/sharedutils/src/main/java/com/liskovsoft/sharedutils/`
@@ -49,7 +49,7 @@ The "Gear sheet" referred to below is the player's ⚙ sheet:
 
 > Slice notes (Playback mode to Volume):
 
-Paths: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/newtube/mobile/`. Prefs: `PlayerData` = `common/…/prefs/PlayerData.java` (one blob, `restoreState()` L852), `PlayerTweaksData` = `common/…/prefs/PlayerTweaksData.java`. Factories: `AppDialogUtil` = `common/…/utils/AppDialogUtil.java`. Labels come from `common/src/main/res/values/strings.xml`; stmobile overrides none of them.
+Paths: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/`. Prefs: `PlayerData` = `common/…/prefs/PlayerData.java` (one blob, `restoreState()` L852), `PlayerTweaksData` = `common/…/prefs/PlayerTweaksData.java`. Factories: `AppDialogUtil` = `common/…/utils/AppDialogUtil.java`. Labels come from `common/src/main/res/values/strings.xml`; stmobile overrides none of them.
 
 Phone wiring these verdicts rely on:
 - `MobilePlaybackActivity.onCreate` calls `PlaybackPresenter.setView(this)` and `onViewInitialized()` (mobile/…/ui/playback/MobilePlaybackActivity.java:507-508), which runs every controller's `onInit`.
@@ -122,7 +122,7 @@ Phone wiring these verdicts rely on:
 
 > Slice notes (OK button behavior to Sleep timer):
 
-Paths: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/newtube/mobile/`. Defaults come from `PlayerData.restoreState()` (`common/…/prefs/PlayerData.java:860-896`) / `PlayerTweaksData.restoreState()`. Labels come from `common/src/main/res/values/strings.xml` unless noted.
+Paths: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/`. Defaults come from `PlayerData.restoreState()` (`common/…/prefs/PlayerData.java:860-896`) / `PlayerTweaksData.restoreState()`. Labels come from `common/src/main/res/values/strings.xml` unless noted.
 
 Facts used throughout:
 - **Nothing calls `PlaybackPresenter.onKeyDown`** (`common/…/app/presenters/PlaybackPresenter.java:389`). So every controller `onKeyDown` branch is DEAD on the phone, even with a hardware keyboard.
@@ -179,7 +179,7 @@ Facts used throughout:
 
 ### Misc (checkbox list)
 
-Path abbreviations: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `ctrl/` = `common/…/app/models/playback/controllers/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/newtube/mobile/`. Prefs: PTD = `common/…/prefs/PlayerTweaksData`, PD = `PlayerData`, SD = `SearchData`, GD = `GeneralData`; "idx N" = slot in the pref blob's restore list. Header `R.string.player_other` = **"Misc"**; built by `PlayerSettingsPresenter.appendMiscCategory` (lines 368-517), an `appendCheckedCategory`. Every onSelect here is a plain set + persist: no restart flag, no dialog close, no other pref reset. PTD setters persist on a 10 s delay (`persistData` -> `postDelayed(…, 10_000)`); PD/SD/GD persist via their own `persistState`/`persistData`.
+Path abbreviations: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `ctrl/` = `common/…/app/models/playback/controllers/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/`. Prefs: PTD = `common/…/prefs/PlayerTweaksData`, PD = `PlayerData`, SD = `SearchData`, GD = `GeneralData`; "idx N" = slot in the pref blob's restore list. Header `R.string.player_other` = **"Misc"**; built by `PlayerSettingsPresenter.appendMiscCategory` (lines 368-517), an `appendCheckedCategory`. Every onSelect here is a plain set + persist: no restart flag, no dialog close, no other pref reset. PTD setters persist on a 10 s delay (`persistData` -> `postDelayed(…, 10_000)`); PD/SD/GD persist via their own `persistState`/`persistData`.
 
 Established for this slice: `PlaybackPresenter.onKeyDown` has no caller, so a reader inside a controller's `onKeyDown` is DEAD even with a hardware keyboard. The phone's `setZoomPercents` / `setVideoGravity` / `setSeekPreviewTitle` / `focusSuggestedItem` / `showSuggestions` are no-ops (MobilePlaybackActivity.java:5640-5660, 5757, 5822, 8012-8036). The phone sends `onButtonLongClicked` only for `action_repeat` and `action_video_speed`, and `onButtonClicked` only for the overlay/More actions and like/dislike/subscribe. It never sends `action_chat` long-click, `action_search`, `action_channel` or a plain `action_video_speed` click.
 
@@ -217,7 +217,7 @@ Established for this slice: `PlaybackPresenter.onKeyDown` has no caller, so a re
 
 ### Developer options (checkbox list)
 
-Path shorthand: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/newtube/mobile/`, `MSC/…/` = `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/`, `SM/…/` = `SharedModules/sharedutils/src/main/java/com/liskovsoft/sharedutils/`. `PSP` = `common/…/app/presenters/settings/PlayerSettingsPresenter.java`, `PTD` = `common/…/prefs/PlayerTweaksData.java`, `VLC` = `common/…/app/models/playback/controllers/VideoLoaderController.java`, `EFC` = `…/controllers/ErrorFixerController.java`.
+Path shorthand: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/`, `MSC/…/` = `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/`, `SM/…/` = `SharedModules/sharedutils/src/main/java/com/liskovsoft/sharedutils/`. `PSP` = `common/…/app/presenters/settings/PlayerSettingsPresenter.java`, `PTD` = `common/…/prefs/PlayerTweaksData.java`, `VLC` = `common/…/app/models/playback/controllers/VideoLoaderController.java`, `EFC` = `…/controllers/ErrorFixerController.java`.
 
 Source: `PSP.appendDeveloperCategory` (PSP:519-690), header `R.string.player_tweaks` = **"Developer options"**, built with `appendCheckedCategory`, so every row is a checkbox that writes as soon as it is tapped. Rows marked "restart toast" set `mRestartApp = true`. When the Player dialog closes, `mOnFinish` (PSP:36-41) then shows "Please restart the app to apply these settings".
 
@@ -259,13 +259,13 @@ Phone call chains used below:
 
 | Row | Getter/Setter | Default | Phone reader (file:line) | Verdict | What it does | Side effects / notes |
 |---|---|---|---|---|---|---|
-| Prefer SABR even when links work (experimental; next VOD). Checkbox under the category "Experimental" (`smarttubetv/src/stmobile/res/values/strings_mobile.xml`: `mobile_settings_experimental`, `sabr_vod_option`) | `SabrSourcePreference#isPreferred` / `#setPreferred` (`mobile/…/player/SabrSourcePreference.java`, SharedPreferences `newtube_playback_sources` key `sabr_vod`; debug/benchmark builds can override it with `debug.arc.sabr_vod`) | false (off) | `mobile/…/player/Media3PlayerController.java:292` `openDash`: if preferred and `SabrFormatAdapter.eligible`, it opens SABR instead of DASH. Path: `VideoLoaderController.java:614` `player.openDash(formatInfo)` → `MobilePlaybackActivity.openDash:7765` → `Media3PlayerController.openDash`. Also read at `:242-247` `openSabr` (whether a SABR failure is terminal), `:326` `prebuildNextSource` (skips the next-video DASH prebuild), and in `isEnabled()` → `SabrVodCapability.setEnabled` (MSC `VideoInfo.java:266`, `VideoInfoService.java:3063`, `YouTubeMediaItemFormatInfo.java:104/165`). It is initialized at startup in `MobileMainApplication.java:805`. | LIVE | Streams on-demand videos over YouTube's SABR protocol instead of the normal DASH links, from the next video on. Roughly 11% less data, about 66 ms slower start (class doc). | onSelect `setPreferred` writes the pref, re-runs `initialize()` (`SabrVodCapability.setEnabled`) and calls `YouTubeMediaItemService.instance().invalidateCache()` to drop cached /player answers. Takes effect on the next VOD, with no restart. Not in the gear sheet. The label is jargon ("SABR", "links work", "VOD"). It is the only row in its one-row category, injected on every `openSettings()` call. |
+| Prefer SABR even when links work (experimental; next VOD). Checkbox under the category "Experimental" (`smarttubetv/src/stmobile/res/values/strings_mobile.xml`: `mobile_settings_experimental`, `sabr_vod_option`) | `SabrSourcePreference#isPreferred` / `#setPreferred` (`mobile/…/player/SabrSourcePreference.java`, SharedPreferences `youtubemodwanz_playback_sources` key `sabr_vod`; debug/benchmark builds can override it with `debug.arc.sabr_vod`) | false (off) | `mobile/…/player/Media3PlayerController.java:292` `openDash`: if preferred and `SabrFormatAdapter.eligible`, it opens SABR instead of DASH. Path: `VideoLoaderController.java:614` `player.openDash(formatInfo)` → `MobilePlaybackActivity.openDash:7765` → `Media3PlayerController.openDash`. Also read at `:242-247` `openSabr` (whether a SABR failure is terminal), `:326` `prebuildNextSource` (skips the next-video DASH prebuild), and in `isEnabled()` → `SabrVodCapability.setEnabled` (MSC `VideoInfo.java:266`, `VideoInfoService.java:3063`, `YouTubeMediaItemFormatInfo.java:104/165`). It is initialized at startup in `MobileMainApplication.java:805`. | LIVE | Streams on-demand videos over YouTube's SABR protocol instead of the normal DASH links, from the next video on. Roughly 11% less data, about 66 ms slower start (class doc). | onSelect `setPreferred` writes the pref, re-runs `initialize()` (`SabrVodCapability.setEnabled`) and calls `YouTubeMediaItemService.instance().invalidateCache()` to drop cached /player answers. Takes effect on the next VOD, with no restart. Not in the gear sheet. The label is jargon ("SABR", "links work", "VOD"). It is the only row in its one-row category, injected on every `openSettings()` call. |
 
 ---
 
 # Other player-related pages
 
-> Slice notes (Subtitles, SponsorBlock, DeArrow): Path abbreviations in this part: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/newtube/mobile/`, `MSC/…/` = `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/`. Presenters: `presenters/settings/` = `common/…/app/presenters/settings/`; controllers = `common/…/app/models/playback/controllers/`. Labels resolved from `common/src/main/res/values/strings.xml` / `unlocalized-strings.xml` (the stmobile flavor overrides none of them).
+> Slice notes (Subtitles, SponsorBlock, DeArrow): Path abbreviations in this part: `common/…/` = `common/src/main/java/com/liskovsoft/smartyoutubetv2/common/`, `mobile/…/` = `smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/`, `MSC/…/` = `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/`. Presenters: `presenters/settings/` = `common/…/app/presenters/settings/`; controllers = `common/…/app/models/playback/controllers/`. Labels resolved from `common/src/main/res/values/strings.xml` / `unlocalized-strings.xml` (the stmobile flavor overrides none of them).
 
 ## Subtitles
 

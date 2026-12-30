@@ -31,7 +31,7 @@ import java.util.Map;
 public class PlayerData extends DataChangeBase implements PlayerConstants, ProfileChangeListener {
     private static final String VIDEO_PLAYER_DATA = "video_player_data";
     /** NEWTUBE(buffer-knob): the mobile player's own small prefs file (Media3PlayerInitializer). */
-    public static final String NEWTUBE_PLAYER_PREFS = "newtube_player";
+    public static final String NEWTUBE_PLAYER_PREFS = "youtubemodwanz_player";
     /** NEWTUBE(buffer-knob): set once the user picks a "Video buffer" value; see {@link #setVideoBufferTypeByUser}. */
     public static final String KEY_BUFFER_USER_CHOSEN = "buffer_user_chosen";
     public static final int OK_ONLY_UI = 0;

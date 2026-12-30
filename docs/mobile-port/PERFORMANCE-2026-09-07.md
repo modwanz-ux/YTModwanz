@@ -167,9 +167,9 @@ a coverage gap; helper tests do not substitute for those lifecycle scenarios.
 ```sh
 ./gradlew :smarttubetv:assembleStmobileDebug \
   :smarttubetv:testStmobileDebugUnitTest \
-  --tests 'com.newtube.mobile.player.*' \
-  --tests 'com.newtube.mobile.SessionWarmupGateTest' \
-  --tests 'com.newtube.mobile.ui.playback.*' \
+  --tests 'com.youtubemodwanz.mobile.player.*' \
+  --tests 'com.youtubemodwanz.mobile.SessionWarmupGateTest' \
+  --tests 'com.youtubemodwanz.mobile.ui.playback.*' \
   :common:testDebugUnitTest --tests '*VideoStateControllerPositionTest'
 python3 -m unittest discover -s tools -p 'test_playback_benchmark.py' -v
 python3 tools/playback-benchmark.py --serial <PIXEL_SERIAL> \
@@ -186,7 +186,7 @@ counters include API/artwork traffic. PSS is sparse-sampled main-process PSS,
 not peak memory, isolated decoder process memory, or an energy measurement.
 Expensive samples stay off the first-frame path except unresolved opens at 8 s.
 
-Private evidence directory: `/tmp/newtube-perf-20260907-BYcmn2` (not committed).
+Private evidence directory: `/tmp/youtubemodwanz-perf-20260907-BYcmn2` (not committed).
 Use `baseline-controlled`, `candidate-controlled`, `warmup-*`, `gate-*`, and
 `final-normal`, plus thread-stat files, build logs, and PiP screenshots. Ignore
 the earlier exploratory `baseline`, `baseline-matrix`, and `baseline-fixed`

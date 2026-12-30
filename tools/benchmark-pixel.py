@@ -20,10 +20,10 @@ import uuid
 
 TEST_PACKAGE = 'com.modwanz.youtube.benchmark'
 FIXTURE_PROPERTY = 'debug.arc.benchmark_fixture'
-FIXTURE_ACTIVITY = 'com.newtube.mobile.player.BenchmarkPlaybackActivity'
+FIXTURE_ACTIVITY = 'com.youtubemodwanz.mobile.player.BenchmarkPlaybackActivity'
 CLASSES = {
-    'fixture': 'com.newtube.benchmark.PlaybackStartupBenchmark',
-    'profile': 'com.newtube.benchmark.PlaybackBaselineProfileGenerator',
+    'fixture': 'com.youtubemodwanz.benchmark.PlaybackStartupBenchmark',
+    'profile': 'com.youtubemodwanz.benchmark.PlaybackBaselineProfileGenerator',
 }
 
 
@@ -140,7 +140,7 @@ def main():
                 if not rules or any('BenchmarkPlaybackActivity' in rule for rule in rules):
                     raise RuntimeError('Generated profile is empty or contains fixture-only classes')
                 app_methods = sum('->' in rule and re.search(
-                    r'Lcom/(?:newtube/mobile|liskovsoft/(?:smartyoutubetv2/common|googlecommon|youtubeapi))/',
+                    r'Lcom/(?:youtubemodwanz/mobile|liskovsoft/(?:smartyoutubetv2/common|googlecommon|youtubeapi))/',
                     rule) is not None for rule in rules)
                 if app_methods == 0:
                     raise RuntimeError('Generated profile contains no app-specific methods')

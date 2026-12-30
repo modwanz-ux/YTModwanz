@@ -2,7 +2,7 @@ apply from: gradle.ext.sharedModulesConstants
 apply plugin: 'com.android.test'
 
 android {
-    namespace = 'com.newtube.benchmark'
+    namespace = 'com.youtubemodwanz.benchmark'
     compileSdk = project.ext.compileSdkVersion
     targetProjectPath = ':smarttubetv'
     experimentalProperties['android.experimental.self-instrumenting'] = true

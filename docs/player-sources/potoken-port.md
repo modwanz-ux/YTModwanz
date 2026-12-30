@@ -16,7 +16,7 @@ YouTube or googlevideo traffic; the device facts below come from logs already on
 - Morphe `fccde737f` (the scratchpad clone used by `inventory-external.md`).
 
 **Paths.** `app/` = `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/`.
-`VIS` = `videoinfo/V2/VideoInfoService.java`. `MMA` = `smarttubetv/src/stmobile/java/com/newtube/mobile/MobileMainApplication.java`.
+`VIS` = `videoinfo/V2/VideoInfoService.java`. `MMA` = `smarttubetv/src/stmobile/java/com/youtubemodwanz/mobile/MobileMainApplication.java`.
 Line numbers are for `16e67076` (fork) or `476357b4` (upstream).
 
 **Evidence tags.**
@@ -110,7 +110,7 @@ Line numbers are for `16e67076` (fork) or `476357b4` (upstream).
 - **Parse** (`JavaScriptUtil.kt:15-52`): if element 1 is a string it is base64-decoded and each byte gets +97 ("descramble"). Then:
   - `[0]` messageId, `[1]` inline interpreter JS, `[2]` trusted URL, `[3]` interpreterHash, `[4]` program, `[5]` globalName, `[7]` clientExperimentsStateBlob.
 - **What it lacks:** no youtube.com page is involved, so there is no `ytcfg` and no `EVENT_ID` [code].
-- **Measured** [log] `~/projects/newtube-launch/issue5/emu_fixed.log` 17:47:58: `POST …/jnn/v1/Create` 200 in 223 ms (26-byte body).
+- **Measured** [log] `~/projects/youtubemodwanz-launch/issue5/emu_fixed.log` 17:47:58: `POST …/jnn/v1/Create` 200 in 223 ms (26-byte body).
 
 ### 1.4 Program and interpreter
 

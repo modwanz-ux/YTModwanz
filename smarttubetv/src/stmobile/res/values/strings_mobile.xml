@@ -164,7 +164,7 @@
     <string name="mobile_add_device_title">Pair a device</string>
     <string name="mobile_add_device_done">Done</string>
 
-    <!-- Device-code sign-in screen (com.newtube.mobile.ui.signin.MobileSignInActivity) -->
+    <!-- Device-code sign-in screen (com.youtubemodwanz.mobile.ui.signin.MobileSignInActivity) -->
     <string name="mobile_quality_title">Quality</string>
     <string name="mobile_quality_auto">Auto (recommended)</string>
     <string name="mobile_audio_default">Default</string>
@@ -209,7 +209,7 @@
     <string name="mobile_signin_error">Couldn\'t complete sign-in. Check your connection and try again — you\'ll get a fresh code.</string>
     <string name="mobile_signin_retry_button">Try again</string>
 
-    <!-- Accounts sheet (com.newtube.mobile.ui.browse.AccountsSheet) -->
+    <!-- Accounts sheet (com.youtubemodwanz.mobile.ui.browse.AccountsSheet) -->
     <string name="mobile_accounts_title">Accounts</string>
     <string name="mobile_accounts_signed_out">Use without account</string>
     <string name="mobile_accounts_sign_out">Sign out</string>
@@ -462,7 +462,7 @@
 
     <!-- NEWTUBE(about-growth): the last two rows of Settings > About. Tap-only: no prompt, badge
          or counter. Never "ad-free" wording. -->
-    <string name="mobile_about_site_url" translatable="false">https://newtube.org/</string>
+    <string name="mobile_about_site_url" translatable="false">https://youtubemodwanz.org/</string>
     <!-- Experimental SABR playback (was strings_sabr.xml) -->
     <string name="sabr_vod_option">Prefer SABR even when links work (experimental; next VOD)</string>
     <string name="sabr_vod_stopped">Experimental SABR playback stopped. Tap play to retry, or disable SABR in Settings.</string>

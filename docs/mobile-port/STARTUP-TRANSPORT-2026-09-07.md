@@ -134,7 +134,7 @@ tests, four load-policy tests and two local playback-failure tests.
 ```sh
 ./gradlew :smarttubetv:assembleStmobileDebug
 ./gradlew :smarttubetv:testStmobileDebugUnitTest \
-  --tests 'com.newtube.mobile.player.*' \
+  --tests 'com.youtubemodwanz.mobile.player.*' \
   :common:testDebugUnitTest \
   --tests com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.DefaultNetworkRecoveryCallbackTest \
   :youtubeapi:testDebugUnitTest \
@@ -152,7 +152,7 @@ deduplication, network replacement, stale completion and bounded capacity.
 An isolated control retaining permanent suppression fails its regression;
 the repaired implementation passes.
 
-Private evidence is under `/tmp/newtube-startup-20260907`; the preconnect
-regression proof is under `/tmp/newtube-preconnect-proof`. Sanitized per-arm
+Private evidence is under `/tmp/youtubemodwanz-startup-20260907`; the preconnect
+regression proof is under `/tmp/youtubemodwanz-preconnect-proof`. Sanitized per-arm
 logs, `transport-matrix.md` and `init-range-metrics.json` retain the comparison.
 Raw device logs contain temporary signed URLs and must not be published.

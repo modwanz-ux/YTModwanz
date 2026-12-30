@@ -35,7 +35,7 @@ internal object V8ChallengeProvider: JsRuntimeChalBaseJCP() {
     private var runtimeGeneration = 0L
     @Volatile
     private var runtimeReleases = 0L
-    // newtube.memo.js is defined in the current runtime (the memo and the staged code need it).
+    // youtubemodwanz.memo.js is defined in the current runtime (the memo and the staged code need it).
     @Volatile
     private var shimReady = false
     /**
@@ -326,7 +326,7 @@ internal object V8ChallengeProvider: JsRuntimeChalBaseJCP() {
         }
     }
 
-    /** What the warm-up has left to do for [playerUrl]; nothing without newtube.memo.js in the runtime. */
+    /** What the warm-up has left to do for [playerUrl]; nothing without youtubemodwanz.memo.js in the runtime. */
     private fun nextWarmupStep(playerUrl: String): MemoWarmup.Step? =
         if (shimReady) memo.warmupStep(playerUrl, keepAlive) else null
 
@@ -452,7 +452,7 @@ internal object V8ChallengeProvider: JsRuntimeChalBaseJCP() {
         }
     }
 
-    /** Caller holds the lane. Empties newtube.memo.js's slot; the runtime and its staged code stay. */
+    /** Caller holds the lane. Empties youtubemodwanz.memo.js's slot; the runtime and its staged code stay. */
     private fun dropMemoSlot() {
         memo.onSlotDropped()
         val runtime = v8Runtime ?: return
@@ -499,7 +499,7 @@ internal object V8ChallengeProvider: JsRuntimeChalBaseJCP() {
     }
 
     /**
-     * NEWTUBE(v8-memo): define the newtube.memo.js helpers (no player yet). Only where the memo can
+     * NEWTUBE(v8-memo): define the youtubemodwanz.memo.js helpers (no player yet). Only where the memo can
      * be used. A failure leaves them undefined: the memo and the staged code stay unused in this
      * runtime, and every solve takes today's path.
      */
