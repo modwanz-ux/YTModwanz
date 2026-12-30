@@ -3,7 +3,7 @@
 Cambios visibles para el usuario, en español. El historial completo de
 versiones anteriores está en [CHANGELOG.md](CHANGELOG.md) (en inglés).
 
-## 1.17.2 — 12-12-2026 — Edición Tricicle
+## 1.0.0 - modwanz — 12-12-2026 — Edición Tricicle
 
 Un guiño en silencio a Tricicle para un reproductor que sigue donde lo dejaste.
 

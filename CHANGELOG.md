@@ -2,7 +2,7 @@
 
 All notable user-facing changes to YouTube Modwanz, the phone app built on SmartTube.
 
-## 1.17.2 — 2026-12-12 — Tricicle Edition
+## 1.0.0 - modwanz — 2026-12-12 — Tricicle Edition
 
 A quiet nod to Tricicle for a player that can pick up where it left off.
 
