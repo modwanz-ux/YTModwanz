@@ -1,8 +1,13 @@
 package com.youtubemodwanz.mobile.update;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.Application;
 import android.app.Dialog;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -27,10 +32,13 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+
+import com.liskovsoft.appupdatechecker2.AppUpdateChecker;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -53,25 +61,54 @@ public final class UpdateStatusNotifier {
     private static final String MANAGER_PACKAGE = "com.modwanz.manager";
     private static final String MANAGER_FALLBACK_URL = "https://github.com/modwanz-ux/manager/releases/latest";
 
+    private static final String CHANNEL_ID = "modwanz_update_channel";
+    private static final int NOTIFICATION_ID = 90210;
+    private static final int REQ_POST_NOTIF = 90211;
+
+    private static final long REPEAT_INTERVAL_MS = 15_000L;
+    private static final long FETCH_COOLDOWN_MS = 60_000L;
+
     private static final String[] UPDATE_URLS = new String[] {
             "https://github.com/modwanz-ux/ytmodwanz/releases/latest/download/ytmodwanz.json",
             "https://github.com/modwanz-ux/ytmodwanz/releases/download/latest/ytmodwanz.json"
     };
 
-    private static final long RETRY_COOLDOWN_MS = 60_000L;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
 
+    private static Context sAppContext = null;
     private static boolean sRegistered = false;
     private static volatile boolean sChecking = false;
-    private static volatile boolean sCheckedSuccessThisSession = false;
-    private static volatile long sLastAttemptMs = 0L;
-    private static volatile long sShownVersionCode = -1L;
-    private static volatile UpdateData sPendingUpdate = null;
+    private static volatile long sLastFetchMs = 0L;
+    private static volatile UpdateData sCachedUpdate = null;
 
     private static WeakReference<Activity> sCurrentActivity = null;
     private static WeakReference<Activity> sDialogActivity = null;
     private static Dialog sActiveDialog = null;
+    private static boolean sSuppressRepeatOnDismiss = false;
+
+    private static final Runnable sRepeatRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (sAppContext == null || !isToggleEnabled(sAppContext)) {
+                cancelAllOutputs();
+                return;
+            }
+            UpdateData data = sCachedUpdate;
+            if (data == null) {
+                triggerCheck(sAppContext, false);
+                return;
+            }
+            Activity act = sCurrentActivity != null ? sCurrentActivity.get() : null;
+            if (act == null || act.isFinishing() || act.isDestroyed() || isIgnoredActivity(act)) {
+                return;
+            }
+            showStatusNotification(sAppContext, data);
+            if (sActiveDialog == null || !sActiveDialog.isShowing()) {
+                showUpdatePopup(act, data);
+            }
+        }
+    };
 
     private UpdateStatusNotifier() {}
 
@@ -92,6 +129,7 @@ public final class UpdateStatusNotifier {
             return;
         }
         sRegistered = true;
+        sAppContext = app.getApplicationContext();
 
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
@@ -107,17 +145,28 @@ public final class UpdateStatusNotifier {
                 }
                 sCurrentActivity = new WeakReference<>(activity);
 
-                UpdateData pending = sPendingUpdate;
-                if (pending != null && pending.versionCode != sShownVersionCode) {
-                    scheduleShowDialog(activity, pending);
+                if (!isToggleEnabled(sAppContext)) {
+                    cancelAllOutputs();
                     return;
                 }
 
-                triggerAutoCheckIfNeeded(app.getApplicationContext());
+                if (sCachedUpdate != null) {
+                    showStatusNotification(sAppContext, sCachedUpdate);
+                    if (sActiveDialog == null || !sActiveDialog.isShowing()) {
+                        scheduleNextPopup(350L);
+                    }
+                } else {
+                    triggerCheck(sAppContext, false);
+                }
             }
 
             @Override
-            public void onActivityPaused(Activity activity) {}
+            public void onActivityPaused(Activity activity) {
+                Activity cur = sCurrentActivity != null ? sCurrentActivity.get() : null;
+                if (cur == activity) {
+                    MAIN.removeCallbacks(sRepeatRunnable);
+                }
+            }
 
             @Override
             public void onActivityStopped(Activity activity) {}
@@ -135,25 +184,87 @@ public final class UpdateStatusNotifier {
         });
     }
 
+    public static void onToggleChanged(boolean enabled) {
+        MAIN.post(() -> {
+            if (!enabled) {
+                cancelAllOutputs();
+                return;
+            }
+            if (sAppContext == null) {
+                return;
+            }
+            requestNotificationPermissionIfNeeded();
+            if (sCachedUpdate != null) {
+                showStatusNotification(sAppContext, sCachedUpdate);
+                Activity act = sCurrentActivity != null ? sCurrentActivity.get() : null;
+                if (act != null && !act.isFinishing() && !act.isDestroyed() && !isIgnoredActivity(act)) {
+                    showUpdatePopup(act, sCachedUpdate);
+                }
+            } else {
+                triggerCheck(sAppContext, true);
+            }
+        });
+    }
+
+    private static boolean isToggleEnabled(Context context) {
+        if (context == null) {
+            return false;
+        }
+        try {
+            return new AppUpdateChecker(context.getApplicationContext(), null).isUpdateCheckEnabled();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static void cancelAllOutputs() {
+        MAIN.removeCallbacks(sRepeatRunnable);
+        dismissPopupNow();
+        if (sAppContext != null) {
+            cancelStatusNotification(sAppContext);
+        }
+    }
+
+    private static void scheduleNextPopup(long delayMs) {
+        MAIN.removeCallbacks(sRepeatRunnable);
+        if (sAppContext != null && isToggleEnabled(sAppContext)) {
+            MAIN.postDelayed(sRepeatRunnable, delayMs);
+        }
+    }
+
     private static boolean isIgnoredActivity(Activity activity) {
         if (activity == null) {
             return true;
         }
-        String name = activity.getClass().getSimpleName();
-        return name.contains("MobileUpdateActivity");
+        return activity.getClass().getSimpleName().contains("MobileUpdateActivity");
     }
 
-    private static void triggerAutoCheckIfNeeded(Context appContext) {
-        if (sCheckedSuccessThisSession || sChecking) {
+    private static void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT < 33 || sAppContext == null) {
+            return;
+        }
+        if (sAppContext.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        Activity act = sCurrentActivity != null ? sCurrentActivity.get() : null;
+        if (act != null && !act.isFinishing() && !act.isDestroyed()) {
+            try {
+                act.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_POST_NOTIF);
+            } catch (Exception ignored) {}
+        }
+    }
+
+    private static void triggerCheck(Context appContext, boolean force) {
+        if (appContext == null || sChecking) {
             return;
         }
         long now = System.currentTimeMillis();
-        if (sLastAttemptMs > 0 && (now - sLastAttemptMs) < RETRY_COOLDOWN_MS) {
+        if (!force && sLastFetchMs > 0 && (now - sLastFetchMs) < FETCH_COOLDOWN_MS) {
             return;
         }
-
         sChecking = true;
-        sLastAttemptMs = now;
+        sLastFetchMs = now;
 
         EXECUTOR.execute(() -> {
             try {
@@ -163,44 +274,97 @@ public final class UpdateStatusNotifier {
                     return;
                 }
 
-                sCheckedSuccessThisSession = true;
                 UpdateData update = parseLatestUpdate(json, installedCode);
-                if (update == null || update.versionCode <= installedCode) {
-                    return;
-                }
-                if (update.versionCode == sShownVersionCode) {
-                    return;
-                }
+                sCachedUpdate = update;
 
-                sPendingUpdate = update;
                 MAIN.post(() -> {
+                    if (!isToggleEnabled(appContext)) {
+                        cancelAllOutputs();
+                        return;
+                    }
+                    if (update == null) {
+                        cancelStatusNotification(appContext);
+                        return;
+                    }
+                    showStatusNotification(appContext, update);
                     Activity act = sCurrentActivity != null ? sCurrentActivity.get() : null;
-                    if (act != null && !act.isFinishing() && !act.isDestroyed()) {
-                        scheduleShowDialog(act, update);
+                    if (act != null && !act.isFinishing() && !act.isDestroyed() && !isIgnoredActivity(act)) {
+                        if (sActiveDialog == null || !sActiveDialog.isShowing()) {
+                            showUpdatePopup(act, update);
+                        }
                     }
                 });
             } catch (Exception e) {
-                Log.w(TAG, "Auto update check failed: " + e.getMessage());
+                Log.w(TAG, "Update check failed: " + e.getMessage());
             } finally {
                 sChecking = false;
             }
         });
     }
 
-    private static void scheduleShowDialog(Activity activity, UpdateData data) {
-        if (activity == null || data == null) {
+    private static void showStatusNotification(Context context, UpdateData data) {
+        if (context == null || data == null) {
             return;
         }
-        MAIN.postDelayed(() -> {
-            Activity current = sCurrentActivity != null ? sCurrentActivity.get() : null;
-            if (current != activity || activity.isFinishing() || activity.isDestroyed()) {
+        if (Build.VERSION.SDK_INT >= 33
+                && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        try {
+            NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) {
                 return;
             }
-            if (data.versionCode == sShownVersionCode) {
-                return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                NotificationChannel ch = new NotificationChannel(
+                        CHANNEL_ID,
+                        "Pembaruan Aplikasi",
+                        NotificationManager.IMPORTANCE_HIGH
+                );
+                ch.setDescription("Notifikasi pembaruan YouTube Modwanz");
+                nm.createNotificationChannel(ch);
             }
-            showRocketPopup(activity, data);
-        }, 350L);
+
+            Intent clickIntent = buildModwanzManagerIntent(context);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                flags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent pi = PendingIntent.getActivity(context, NOTIFICATION_ID, clickIntent, flags);
+
+            String cleanVer = data.versionName == null ? "" : data.versionName.replaceFirst("^[vV]\s*", "");
+            Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                    ? new Notification.Builder(context, CHANNEL_ID)
+                    : new Notification.Builder(context);
+
+            builder.setSmallIcon(android.R.drawable.stat_sys_download_done)
+                    .setContentTitle("Pembaruan YouTube Modwanz Tersedia")
+                    .setContentText("Versi V" + cleanVer + " tersedia. Ketuk untuk update di Modwanz.")
+                    .setContentIntent(pi)
+                    .setOnlyAlertOnce(true)
+                    .setAutoCancel(false);
+
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                builder.setPriority(Notification.PRIORITY_HIGH);
+            }
+
+            nm.notify(NOTIFICATION_ID, builder.build());
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to post status notification: " + e.getMessage());
+        }
+    }
+
+    private static void cancelStatusNotification(Context context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm != null) {
+                nm.cancel(NOTIFICATION_ID);
+            }
+        } catch (Exception ignored) {}
     }
 
     private static String fetchFirstValidJson() {
@@ -269,7 +433,6 @@ public final class UpdateStatusNotifier {
         String bestName = "";
         List<String> bestNotes = new ArrayList<>();
 
-        // Format 1: Flat JSON ({ "versionCode": ..., "versionName": ..., "changelog": [...] })
         if (root.has("versionCode")) {
             long vc = root.optLong("versionCode", -1L);
             if (vc > bestCode) {
@@ -280,7 +443,6 @@ public final class UpdateStatusNotifier {
             }
         }
 
-        // Format 2: Version-keyed JSON ({ "1.0.1 - modwanz": { "versionCode": ..., "changelog": [...] } })
         Iterator<String> keys = root.keys();
         while (keys.hasNext()) {
             String key = keys.next();
@@ -352,6 +514,7 @@ public final class UpdateStatusNotifier {
     }
 
     private static void dismissPopupNow() {
+        sSuppressRepeatOnDismiss = true;
         if (sActiveDialog != null) {
             try {
                 if (sActiveDialog.isShowing()) {
@@ -361,9 +524,13 @@ public final class UpdateStatusNotifier {
             sActiveDialog = null;
         }
         sDialogActivity = null;
+        sSuppressRepeatOnDismiss = false;
     }
 
-    private static void showRocketPopup(Activity activity, UpdateData data) {
+    private static void showUpdatePopup(Activity activity, UpdateData data) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
         dismissPopupNow();
 
         Dialog dialog = new Dialog(activity);
@@ -371,7 +538,6 @@ public final class UpdateStatusNotifier {
         dialog.setCancelable(true);
         dialog.setCanceledOnTouchOutside(true);
 
-        int dp16 = dp(activity, 16);
         int dp20 = dp(activity, 20);
         int dp24 = dp(activity, 24);
         int dp28 = dp(activity, 28);
@@ -382,15 +548,16 @@ public final class UpdateStatusNotifier {
         outer.setClipToPadding(false);
         outer.setPadding(dp24, rocketTopOverlap, dp24, dp20);
 
-        // Card container
+        // Dark charcoal card matching YouTube Modwanz
         LinearLayout card = new LinearLayout(activity);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setClipChildren(true);
         GradientDrawable cardBg = new GradientDrawable();
-        cardBg.setColor(Color.WHITE);
+        cardBg.setColor(Color.parseColor("#18181B"));
+        cardBg.setStroke(dp(activity, 1), Color.parseColor("#2E2E36"));
         cardBg.setCornerRadius(dp(activity, 22));
         card.setBackground(cardBg);
-        card.setElevation(dp(activity, 12));
+        card.setElevation(dp(activity, 16));
 
         FrameLayout.LayoutParams cardLp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -399,53 +566,68 @@ public final class UpdateStatusNotifier {
         cardLp.topMargin = dp(activity, 14);
         card.setLayoutParams(cardLp);
 
-        // Yellow wavy header
+        // Dark crimson wavy header
         RocketHeaderView header = new RocketHeaderView(activity);
         header.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(activity, 118)
+                dp(activity, 114)
         ));
         card.addView(header);
 
-        // Body content
+        // Body
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp24, dp(activity, 14), dp24, dp24);
 
-        // Title + Version row
+        // Title + Version pill row
         LinearLayout titleRow = new LinearLayout(activity);
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView titleTv = new TextView(activity);
         titleTv.setText("ABOUT UPDATE");
-        titleTv.setTextColor(Color.parseColor("#1A1A1A"));
+        titleTv.setTextColor(Color.parseColor("#F8FAFC"));
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         titleTv.setTypeface(Typeface.DEFAULT_BOLD);
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
+        titleTv.setLetterSpacing(0.04f);
+        titleTv.setLayoutParams(new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
-        );
-        titleTv.setLayoutParams(titleLp);
+        ));
 
-        String cleanVersion = data.versionName == null ? "" : data.versionName.replaceFirst("^[vV]\\s*", "");
+        String cleanVersion = data.versionName == null ? "" : data.versionName.replaceFirst("^[vV]\s*", "");
         TextView versionTv = new TextView(activity);
         versionTv.setText("V" + cleanVersion);
-        versionTv.setTextColor(Color.parseColor("#E53935"));
-        versionTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        versionTv.setTextColor(Color.parseColor("#FF5252"));
+        versionTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         versionTv.setTypeface(Typeface.DEFAULT_BOLD);
+        versionTv.setPadding(dp(activity, 10), dp(activity, 4), dp(activity, 10), dp(activity, 4));
+        GradientDrawable badgeBg = new GradientDrawable();
+        badgeBg.setColor(Color.parseColor("#2BFF3B30"));
+        badgeBg.setStroke(dp(activity, 1), Color.parseColor("#4DFF5252"));
+        badgeBg.setCornerRadius(dp(activity, 12));
+        versionTv.setBackground(badgeBg);
 
         titleRow.addView(titleTv);
         titleRow.addView(versionTv);
         body.addView(titleRow);
 
+        // Subtle divider
+        View divider = new View(activity);
+        divider.setBackgroundColor(Color.parseColor("#27272E"));
+        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 1)
+        );
+        divLp.topMargin = dp(activity, 14);
+        divLp.bottomMargin = dp(activity, 12);
+        divider.setLayoutParams(divLp);
+        body.addView(divider);
+
         // Scrollable numbered changelog
         ScrollView scroll = new ScrollView(activity);
-        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+        scroll.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        scrollLp.topMargin = dp(activity, 12);
-        scroll.setLayoutParams(scrollLp);
+        ));
 
         LinearLayout notesBox = new LinearLayout(activity);
         notesBox.setOrientation(LinearLayout.VERTICAL);
@@ -454,14 +636,14 @@ public final class UpdateStatusNotifier {
             String item = data.changelog.get(i).replaceFirst("^\\d+\\.\\s*", "");
             TextView lineTv = new TextView(activity);
             lineTv.setText((i + 1) + ". " + item);
-            lineTv.setTextColor(Color.parseColor("#757575"));
+            lineTv.setTextColor(Color.parseColor("#C8C8D2"));
             lineTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
             lineTv.setLineSpacing(dp(activity, 3), 1f);
             LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
             );
-            lineLp.bottomMargin = dp(activity, 6);
+            lineLp.bottomMargin = dp(activity, 7);
             lineTv.setLayoutParams(lineLp);
             notesBox.addView(lineTv);
         }
@@ -469,23 +651,25 @@ public final class UpdateStatusNotifier {
         scroll.addView(notesBox);
         body.addView(scroll);
 
-        // Red pill Update button
+        // YouTube Red gradient pill Update button
         TextView updateBtn = new TextView(activity);
         updateBtn.setText("Update");
         updateBtn.setTextColor(Color.WHITE);
-        updateBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
+        updateBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
         updateBtn.setTypeface(Typeface.DEFAULT_BOLD);
         updateBtn.setGravity(Gravity.CENTER);
         updateBtn.setPadding(dp28, dp(activity, 12), dp28, dp(activity, 12));
 
-        GradientDrawable btnBg = new GradientDrawable();
-        btnBg.setColor(Color.parseColor("#F0544F"));
-        btnBg.setCornerRadius(dp(activity, 28));
+        GradientDrawable btnBg = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.parseColor("#FF1744"), Color.parseColor("#D50000")}
+        );
+        btnBg.setCornerRadius(dp(activity, 26));
         updateBtn.setBackground(btnBg);
-        updateBtn.setElevation(dp(activity, 4));
+        updateBtn.setElevation(dp(activity, 6));
 
         LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(
-                dp(activity, 170),
+                dp(activity, 180),
                 ViewGroup.LayoutParams.WRAP_CONTENT
         );
         btnLp.gravity = Gravity.CENTER_HORIZONTAL;
@@ -501,7 +685,7 @@ public final class UpdateStatusNotifier {
         card.addView(body);
         outer.addView(card);
 
-        // Rocket icon overlapping top of card
+        // Rocket icon overlapping top edge
         RocketIconView rocket = new RocketIconView(activity);
         FrameLayout.LayoutParams rocketLp = new FrameLayout.LayoutParams(
                 dp(activity, 64),
@@ -509,22 +693,44 @@ public final class UpdateStatusNotifier {
         );
         rocketLp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         rocket.setLayoutParams(rocketLp);
-        rocket.setElevation(dp(activity, 14));
+        rocket.setElevation(dp(activity, 18));
         outer.addView(rocket);
 
         dialog.setContentView(outer);
+        dialog.setOnDismissListener(d -> {
+            sActiveDialog = null;
+            sDialogActivity = null;
+            if (!sSuppressRepeatOnDismiss && sAppContext != null && isToggleEnabled(sAppContext)) {
+                scheduleNextPopup(REPEAT_INTERVAL_MS);
+            }
+        });
+
         Window window = dialog.getWindow();
         if (window != null) {
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             window.setGravity(Gravity.CENTER);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            window.setDimAmount(0.68f);
         }
 
-        sShownVersionCode = data.versionCode;
-        sPendingUpdate = null;
         sActiveDialog = dialog;
         sDialogActivity = new WeakReference<>(activity);
         dialog.show();
+    }
+
+    private static Intent buildModwanzManagerIntent(Context context) {
+        try {
+            PackageManager pm = context.getPackageManager();
+            Intent launch = pm.getLaunchIntentForPackage(MANAGER_PACKAGE);
+            if (launch != null) {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                return launch;
+            }
+        } catch (Exception ignored) {}
+        Intent fallback = new Intent(Intent.ACTION_VIEW, Uri.parse(MANAGER_FALLBACK_URL));
+        fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return fallback;
     }
 
     public static void openModwanzManager(Context context) {
@@ -532,19 +738,7 @@ public final class UpdateStatusNotifier {
             return;
         }
         try {
-            PackageManager pm = context.getPackageManager();
-            Intent launch = pm.getLaunchIntentForPackage(MANAGER_PACKAGE);
-            if (launch != null) {
-                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                context.startActivity(launch);
-                return;
-            }
-        } catch (Exception ignored) {}
-
-        try {
-            Intent fallback = new Intent(Intent.ACTION_VIEW, Uri.parse(MANAGER_FALLBACK_URL));
-            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(fallback);
+            context.startActivity(buildModwanzManagerIntent(context));
         } catch (Exception ignored) {}
     }
 
@@ -563,11 +757,11 @@ public final class UpdateStatusNotifier {
 
         RocketHeaderView(Context context) {
             super(context);
-            cloudPaint.setColor(Color.argb(45, 255, 255, 255));
-            streakPaint.setColor(Color.argb(120, 255, 255, 255));
+            cloudPaint.setColor(Color.argb(26, 255, 255, 255));
+            streakPaint.setColor(Color.argb(72, 255, 255, 255));
             streakPaint.setStrokeWidth(dp(context, 2));
             streakPaint.setStrokeCap(Paint.Cap.ROUND);
-            wavePaint.setColor(Color.WHITE);
+            wavePaint.setColor(Color.parseColor("#18181B"));
         }
 
         @Override
@@ -583,9 +777,13 @@ public final class UpdateStatusNotifier {
             canvas.clipPath(clipPath);
 
             bgPaint.setShader(new LinearGradient(
-                    0, 0, 0, h,
-                    Color.parseColor("#FFD94A"),
-                    Color.parseColor("#FFCA28"),
+                    0, 0, w, h,
+                    new int[]{
+                            Color.parseColor("#C62828"),
+                            Color.parseColor("#991B1B"),
+                            Color.parseColor("#4C0B16")
+                    },
+                    new float[]{0f, 0.55f, 1f},
                     Shader.TileMode.CLAMP
             ));
             canvas.drawRect(0, 0, w, h, bgPaint);
@@ -594,8 +792,8 @@ public final class UpdateStatusNotifier {
             canvas.drawCircle(w * 0.50f, h * 0.72f, h * 0.42f, cloudPaint);
             canvas.drawCircle(w * 0.78f, h * 0.68f, h * 0.34f, cloudPaint);
 
-            canvas.drawLine(w * 0.20f, h * 0.55f, w * 0.32f, h * 0.28f, streakPaint);
-            canvas.drawLine(w * 0.68f, h * 0.58f, w * 0.79f, h * 0.32f, streakPaint);
+            canvas.drawLine(w * 0.20f, h * 0.54f, w * 0.31f, h * 0.28f, streakPaint);
+            canvas.drawLine(w * 0.68f, h * 0.56f, w * 0.79f, h * 0.30f, streakPaint);
 
             wavePath.reset();
             wavePath.moveTo(0, h * 0.84f);
@@ -614,16 +812,18 @@ public final class UpdateStatusNotifier {
         private final Paint wingPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint windowOuterPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint windowInnerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint flamePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint flameOuterPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint flameInnerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
 
         RocketIconView(Context context) {
             super(context);
-            bodyPaint.setColor(Color.WHITE);
-            wingPaint.setColor(Color.parseColor("#FFF8E1"));
-            windowOuterPaint.setColor(Color.parseColor("#3B82F6"));
-            windowInnerPaint.setColor(Color.parseColor("#93C5FD"));
-            flamePaint.setColor(Color.parseColor("#FFF176"));
+            bodyPaint.setColor(Color.parseColor("#F8FAFC"));
+            wingPaint.setColor(Color.parseColor("#CBD5E1"));
+            windowOuterPaint.setColor(Color.parseColor("#18181B"));
+            windowInnerPaint.setColor(Color.parseColor("#38BDF8"));
+            flameOuterPaint.setColor(Color.parseColor("#FF6D00"));
+            flameInnerPaint.setColor(Color.parseColor("#FFE082"));
         }
 
         @Override
@@ -633,7 +833,6 @@ public final class UpdateStatusNotifier {
             float h = getHeight();
             float cx = w * 0.5f;
 
-            // Left & right fins
             path.reset();
             path.moveTo(cx - w * 0.18f, h * 0.48f);
             path.lineTo(cx - w * 0.36f, h * 0.68f);
@@ -648,7 +847,6 @@ public final class UpdateStatusNotifier {
             path.close();
             canvas.drawPath(path, wingPaint);
 
-            // Rocket body
             path.reset();
             path.moveTo(cx, h * 0.04f);
             path.cubicTo(cx + w * 0.24f, h * 0.22f, cx + w * 0.24f, h * 0.54f, cx + w * 0.16f, h * 0.68f);
@@ -657,16 +855,20 @@ public final class UpdateStatusNotifier {
             path.close();
             canvas.drawPath(path, bodyPaint);
 
-            // Window
             canvas.drawCircle(cx, h * 0.36f, w * 0.11f, windowOuterPaint);
-            canvas.drawCircle(cx - w * 0.02f, h * 0.34f, w * 0.05f, windowInnerPaint);
+            canvas.drawCircle(cx, h * 0.36f, w * 0.07f, windowInnerPaint);
 
-            // Flame
             path.reset();
-            path.moveTo(cx - w * 0.10f, h * 0.72f);
-            path.quadTo(cx, h * 0.98f, cx + w * 0.10f, h * 0.72f);
+            path.moveTo(cx - w * 0.11f, h * 0.71f);
+            path.quadTo(cx, h * 0.99f, cx + w * 0.11f, h * 0.71f);
             path.close();
-            canvas.drawPath(path, flamePaint);
+            canvas.drawPath(path, flameOuterPaint);
+
+            path.reset();
+            path.moveTo(cx - w * 0.06f, h * 0.72f);
+            path.quadTo(cx, h * 0.90f, cx + w * 0.06f, h * 0.72f);
+            path.close();
+            canvas.drawPath(path, flameInnerPaint);
         }
     }
 }
