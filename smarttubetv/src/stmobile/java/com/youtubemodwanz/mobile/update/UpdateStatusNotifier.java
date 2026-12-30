@@ -1,14 +1,9 @@
 package com.youtubemodwanz.mobile.update;
 
-import android.Manifest;
 import android.app.Activity;
+import android.app.Application;
 import android.app.Dialog;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -24,8 +19,10 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -47,46 +44,70 @@ import java.net.URL;
 import java.util.Iterator;
 
 public final class UpdateStatusNotifier {
-    private static final String CHANNEL_ID = "ytmodwanz_updates";
-    private static final int NOTIFICATION_ID = 9017;
-    private static final int REQ_NOTIF_PERM = 9018;
     private static final String MODWANZ_PACKAGE = "com.modwanz.manager";
     private static final String MODWANZ_FALLBACK_URL = "https://github.com/modwanz-ux/manager/releases/latest";
+    private static final long RETRY_COOLDOWN_MS = 60_000L;
 
-    private static volatile boolean sEnabled = false;
+    private static volatile boolean sRegistered = false;
+    private static volatile boolean sChecking = false;
+    private static volatile boolean sSessionChecked = false;
+    private static volatile long sShownVersionCode = -1L;
+    private static volatile long sLastAttemptMs = 0L;
+
+    private static WeakReference<Activity> sCurrentActivity = new WeakReference<>(null);
     private static WeakReference<Dialog> sActiveDialog = new WeakReference<>(null);
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private UpdateStatusNotifier() {}
 
-    public static void onToggleChanged(Context context, boolean enabled) {
-        sEnabled = enabled;
-        Context appCtx = context.getApplicationContext();
+    public static void registerAutoUpdatePopup(Application app) {
+        if (sRegistered || app == null) return;
+        sRegistered = true;
 
-        if (!enabled) {
-            cancelNotification(appCtx);
-            dismissPopup();
-            return;
-        }
+        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityResumed(Activity activity) {
+                if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+                sCurrentActivity = new WeakReference<>(activity);
+                if (activity.getClass().getSimpleName().contains("Update")) return;
+                triggerAutoCheckIfNeeded(activity.getApplicationContext());
+            }
 
-        Activity activity = findActivity(context);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && activity != null
-                && activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
-            activity.requestPermissions(
-                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
-        }
+            @Override
+            public void onActivityPaused(Activity activity) {
+                Activity cur = sCurrentActivity.get();
+                if (cur == activity) {
+                    sCurrentActivity.clear();
+                }
+            }
 
-        new Thread(() -> checkAndNotify(appCtx, new WeakReference<>(activity))).start();
+            @Override public void onActivityCreated(Activity activity, Bundle savedInstanceState) {}
+            @Override public void onActivityStarted(Activity activity) {}
+            @Override public void onActivityStopped(Activity activity) {}
+            @Override public void onActivitySaveInstanceState(Activity activity, Bundle outState) {}
+            @Override public void onActivityDestroyed(Activity activity) {}
+        });
     }
 
-    private static void checkAndNotify(Context appCtx, WeakReference<Activity> actRef) {
+    private static void triggerAutoCheckIfNeeded(Context appCtx) {
+        if (sSessionChecked || sChecking) return;
+        long now = SystemClock.elapsedRealtime();
+        if (sLastAttemptMs > 0 && (now - sLastAttemptMs) < RETRY_COOLDOWN_MS) return;
+
+        sChecking = true;
+        sLastAttemptMs = now;
+        new Thread(() -> checkAndShowPopup(appCtx)).start();
+    }
+
+    private static void checkAndShowPopup(Context appCtx) {
         try {
             long installedCode = getInstalledVersionCode(appCtx);
             int urlsId = appCtx.getResources().getIdentifier(
                     "update_urls", "array", appCtx.getPackageName());
-            if (urlsId == 0) return;
+            if (urlsId == 0) {
+                sSessionChecked = true;
+                return;
+            }
 
             String[] urls = appCtx.getResources().getStringArray(urlsId);
             String jsonText = null;
@@ -94,7 +115,7 @@ public final class UpdateStatusNotifier {
                 jsonText = fetchUrl(urlStr);
                 if (jsonText != null && !jsonText.isEmpty()) break;
             }
-            if (jsonText == null || !sEnabled) return;
+            if (jsonText == null) return;
 
             JSONObject root = new JSONObject(jsonText);
             long bestCode = root.optLong("versionCode", 0);
@@ -124,22 +145,28 @@ public final class UpdateStatusNotifier {
                 }
             }
 
-            if (!sEnabled || bestCode <= installedCode) return;
+            sSessionChecked = true;
 
+            if (bestCode <= installedCode || bestCode == sShownVersionCode) return;
+
+            final long targetCode = bestCode;
             final String versionLabel = bestName.isEmpty() ? String.valueOf(bestCode) : bestName;
             final String changelogText = notes.length() > 0
                     ? notes.toString()
                     : "1. Pembaruan performa dan perbaikan bug.";
 
-            showNotification(appCtx, versionLabel);
             MAIN.post(() -> {
-                if (!sEnabled) {
-                    cancelNotification(appCtx);
+                Activity act = sCurrentActivity.get();
+                if (act == null || act.isFinishing() || act.isDestroyed()) {
+                    sSessionChecked = false;
                     return;
                 }
-                showRocketPopup(actRef.get(), versionLabel, changelogText);
+                sShownVersionCode = targetCode;
+                showRocketPopup(act, versionLabel, changelogText);
             });
         } catch (Exception ignored) {
+        } finally {
+            sChecking = false;
         }
     }
 
@@ -275,14 +302,6 @@ public final class UpdateStatusNotifier {
         sActiveDialog.clear();
     }
 
-    public static void dismissPopup() {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            dismissPopupNow();
-        } else {
-            MAIN.post(UpdateStatusNotifier::dismissPopupNow);
-        }
-    }
-
     public static void openModwanzManager(Context ctx) {
         try {
             Intent launch = ctx.getPackageManager().getLaunchIntentForPackage(MODWANZ_PACKAGE);
@@ -300,51 +319,6 @@ public final class UpdateStatusNotifier {
             web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ctx.startActivity(web);
         } catch (Exception ignored) {
-        }
-    }
-
-    private static void showNotification(Context appCtx, String versionLabel) {
-        NotificationManager nm = (NotificationManager) appCtx.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null) return;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel ch = new NotificationChannel(
-                    CHANNEL_ID, "Pembaruan Aplikasi", NotificationManager.IMPORTANCE_HIGH);
-            nm.createNotificationChannel(ch);
-        }
-
-        int iconId = appCtx.getResources().getIdentifier("app_icon", "mipmap", appCtx.getPackageName());
-        if (iconId == 0) iconId = appCtx.getApplicationInfo().icon;
-
-        Intent launch = appCtx.getPackageManager().getLaunchIntentForPackage(MODWANZ_PACKAGE);
-        if (launch == null) {
-            launch = new Intent(Intent.ACTION_VIEW, Uri.parse(MODWANZ_FALLBACK_URL));
-        }
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT
-                | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
-        PendingIntent pi = PendingIntent.getActivity(appCtx, NOTIFICATION_ID, launch, flags);
-
-        Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                ? new Notification.Builder(appCtx, CHANNEL_ID)
-                : new Notification.Builder(appCtx);
-
-        builder.setSmallIcon(iconId)
-                .setContentTitle("Pembaruan YouTube Modwanz tersedia")
-                .setContentText("Versi " + versionLabel + " — Ketuk untuk buka Modwanz")
-                .setAutoCancel(true)
-                .setContentIntent(pi);
-
-        try {
-            nm.notify(NOTIFICATION_ID, builder.build());
-        } catch (SecurityException ignored) {
-        }
-    }
-
-    public static void cancelNotification(Context appCtx) {
-        NotificationManager nm = (NotificationManager) appCtx.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm != null) {
-            nm.cancel(NOTIFICATION_ID);
         }
     }
 
@@ -372,14 +346,6 @@ public final class UpdateStatusNotifier {
         } finally {
             if (conn != null) conn.disconnect();
         }
-    }
-
-    private static Activity findActivity(Context ctx) {
-        while (ctx instanceof ContextWrapper) {
-            if (ctx instanceof Activity) return (Activity) ctx;
-            ctx = ((ContextWrapper) ctx).getBaseContext();
-        }
-        return null;
     }
 
     private static final class RocketHeaderView extends View {
