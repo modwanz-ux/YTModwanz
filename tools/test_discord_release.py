@@ -17,7 +17,7 @@ BODY = """Unofficial YouTube client.
 ### VirusTotal scan
 """
 
-RELEASE = {"tagName": "v1.12.0", "name": "NewTube 1.12.0", "url": "https://example.com/r",
+RELEASE = {"tagName": "v1.12.0", "name": "YouTube Modwanz 1.12.0", "url": "https://example.com/r",
            "body": BODY, "publishedAt": "2026-09-30T14:34:16Z"}
 
 
@@ -47,7 +47,7 @@ class DiscordReleaseTest(unittest.TestCase):
     def test_payload_never_pings(self):
         data = dr.payload(RELEASE)
         self.assertEqual(data["allowed_mentions"], {"parse": []})
-        self.assertEqual(data["embeds"][0]["title"], "NewTube 1.12.0")
+        self.assertEqual(data["embeds"][0]["title"], "YouTube Modwanz 1.12.0")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-# NewTube — Claude Code context
+# YouTube Modwanz — Claude Code context
 
-NewTube is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
+YouTube Modwanz is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
 `com.modwanz.youtube` (brand-neutral so a rename never touches the
 package; "arc" = the arch-"n" launcher mark), single product flavor `stmobile`,
 touch UI in

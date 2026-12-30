@@ -1,6 +1,6 @@
 > Copied from a private working folder on 2026-09-28: the tools it names (harness, appbench, recap, proxy, corpus) now live in `tools/netbench/`; the raw results and logs it cites are not in the repo.
 
-# PO-token (BotGuard) minting: state of NewTube's fork, what changed upstream, and a port plan (2026-09-28)
+# PO-token (BotGuard) minting: state of YouTube Modwanz's fork, what changed upstream, and a port plan (2026-09-28)
 
 Read-only research. Nothing in `smarttube-port` was edited, built, staged or committed. Inside
 `MediaServiceCore` I only ran `git fetch upstream` and read remote refs. The cherry-pick trials in
@@ -69,7 +69,7 @@ Line numbers are for `16e67076` (fork) or `476357b4` (upstream).
    - (d) A consent cookie and browser-like headers on the homepage GET. [inferred] An EU cookieless load may get a consent response instead of the homepage, which silently means `/att/get`.
    - (e) NetPath fields that say which challenge actually minted: `challenge=`, `ytcfg=`, `eventId=`, `contentFlag=`, `potLen=`.
 9. **The user-visible gain is capped until a route carries URL formats with a token.**
-   - WEB, WEB_SAFARI and MWEB, as NewTube requests them today (`supportXhr=true`), answered SABR-only on the Pixel on 2026-09-28 (`OK usableAdaptive=0 sabr=y`, one kids video, `inventory-engine.md` §3). `sabr-media3` sends no `po_token`.
+   - WEB, WEB_SAFARI and MWEB, as YouTube Modwanz requests them today (`supportXhr=true`), answered SABR-only on the Pixel on 2026-09-28 (`OK usableAdaptive=0 sabr=y`, one kids video, `inventory-engine.md` §3). `sabr-media3` sends no `po_token`.
    - This is one build, one profile and one session, not a property of the phone. The official MWEB watch page and WEB_REMIX got URL formats (`observed-official.md` §3).
    - Routes that would carry a token: MWEB with `supportXhr=false`/absent (URL formats in the netbench sweep), WEB_SAFARI HLS, live DASH/HLS `/pot/`, and later SABR with `streamer_context.po_token`.
    - TV_SIMPLY and WEB_MUSIC (URL formats; refused at media ~55–60 s in one sustain run each) need a token *policy* and a minted token.
@@ -260,7 +260,7 @@ WV4 is upstream's `PoTokenWebView3` (itself V2 plus the `www.youtube.com` Genera
   - content tokens from the **video id**.
 - **The homepage visitor does not match the visitor on `/player`.**
   - bgutil does the same: its homepage fetch carries none of yt-dlp's cookies, and yt-dlp binds GVS to its own visitor or the video id. That scored 22/24.
-  - [inferred] So the page-session binding is a property of the challenge/`EVENT_ID` pair, not of the `/player` visitor. It has not been shown for NewTube's persistent-visitor scheme; §5.5 arm C tests it.
+  - [inferred] So the page-session binding is a property of the challenge/`EVENT_ID` pair, not of the `/player` visitor. It has not been shown for YouTube Modwanz's persistent-visitor scheme; §5.5 arm C tests it.
 
 ### 2.5 Upstream's own `PoTokenGate` binding (unchanged)
 
@@ -431,7 +431,7 @@ yt-dlp delegates minting to provider plugins (bgutil).
    6. **Homepage request hygiene:**
       - Send only browser-like headers: no `x-goog-api-key`, `x-user-agent` or `Content-Type` on a GET. Upstream merges its gRPC defaults in, and sends both `Accept` and `accept`.
       - Add **`Cookie: SOCS=CAI`**, yt-dlp's consent cookie; our `VisitorApi` already sends `SOCS=CAE=`.
-      - [inferred, a hypothesis] An EU cookieless homepage load may come back as a consent response with no `ytAtN`. For NewTube's mostly-Spanish users that would silently mean `challenge=att-get`.
+      - [inferred, a hypothesis] An EU cookieless homepage load may come back as a consent response with no `ytAtN`. For YouTube Modwanz's mostly-Spanish users that would silently mean `challenge=att-get`.
       - `pageHost`, `challenge` and a with/without-`SOCS` comparison on the first device run will show whether it happens. A consent host alone does not prove the cookie is the cause.
    7. **`/att/get` fallback:** strict JSON body with the current WEB clientVersion. Upstream's has unquoted keys; bgutil sends proper JSON.
    8. **Catch errors on the homepage path, like bgutil** (`try { … } catch → undefined`).
@@ -575,7 +575,7 @@ player-http[S] rid=… client=2 … pot=y …
    - It also changes the WebView UA from Windows Chrome 131 to the BgUtils Mac string.
 5. **A/B variance:** enforcement is bucketed. bgutil's 92 % is not 100 %, and #242 saw another MWEB blip in mid-September. One-sample device results must not enable defaults.
 6. **Markup drift:** `ytcfg.set(`/`ytAtN(` regexes on HTML. The fallback chain keeps playback going, but the telemetry must page us (`challenge=` ≠ homepage).
-7. **Old WebViews:** `po_token2.html` + a large injected `ytcfg` literal on Android 7–9 WebViews [inferred OK; same polyfills as today; NewTube has never selected WV2/3/4].
+7. **Old WebViews:** `po_token2.html` + a large injected `ytcfg` literal on Android 7–9 WebViews [inferred OK; same polyfills as today; YouTube Modwanz has never selected WV2/3/4].
 8. **Testing hazard:** the home IP is walled; the emulator shares it. Budget LTE sessions.
 9. **Upstream merge hazard:** the unrelated change scope is smaller than cherry-picking, but it does not go away.
    - `PoTokenWebView4.kt` becomes a locally adapted copy: OkHttp 4, RxJava 3, the NEWTUBE fixes.

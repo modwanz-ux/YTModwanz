@@ -8,7 +8,7 @@ import android.widget.TextView;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * NEWTUBE(you-subscreen): Browse's top bar. On a bottom-nav tab it is the "NewTube" wordmark; a
+ * NEWTUBE(you-subscreen): Browse's top bar. On a bottom-nav tab it is the "YouTube Modwanz" wordmark; a
  * section opened from a You row (Sports, Playlists, ...) is a sub-screen of You, so it gets a back
  * arrow and the section's name - like YouTube's You sub-pages - instead of a wordmark that gave
  * no hint where the user was or that back returns to You.

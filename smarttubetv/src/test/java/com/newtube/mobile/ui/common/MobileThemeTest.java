@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.ConscryptMode;
 
 /**
- * NEWTUBE(theme): Theme.NewTube is DayNight with a palette per side (issue #8). The dark side is the
+ * NEWTUBE(theme): Theme.YouTube Modwanz is DayNight with a palette per side (issue #8). The dark side is the
  * palette the app always had; the light side must draw dark controls and text on its white pages
  * (a DayNight parent under the old dark palette drew unchecked radios #060606 on #0F0F0F). The
  * player chrome is dark on both sides. Also pins sentence-case button text (NEWTUBE(buttons)).

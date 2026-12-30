@@ -49,7 +49,7 @@ import java.util.List;
  *
  * <p>Pure black (issues #73, #74) rides on the dark side: when it is on and a screen is dark (Dark,
  * or System default while the system is dark), {@link #applyPalette} lays
- * {@code ThemeOverlay.NewTube.PureBlack} over the screen's theme before its window and views
+ * {@code ThemeOverlay.YouTube Modwanz.PureBlack} over the screen's theme before its window and views
  * exist. The page colours are theme attributes ({@code attrs_mobile.xml}), so that one overlay
  * reaches the window, every view, and every sheet, dialog and menu opened from the screen (their
  * themes are copies of its theme). A screen's look is its night bits plus {@link #LOOK_PURE_BLACK};

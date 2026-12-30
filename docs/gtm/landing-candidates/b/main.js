@@ -1,4 +1,4 @@
-/* NewTube landing — tiny vanilla enhancements. No deps, defer-loaded. */
+/* YouTube Modwanz landing — tiny vanilla enhancements. No deps, defer-loaded. */
 (function () {
   "use strict";
 

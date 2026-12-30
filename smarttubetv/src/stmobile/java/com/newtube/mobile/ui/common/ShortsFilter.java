@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * NEWTUBE(shorts): NewTube has no Shorts. Every list the phone shows - the feeds, search results,
+ * NEWTUBE(shorts): YouTube Modwanz has no Shorts. Every list the phone shows - the feeds, search results,
  * channel pages and their tabs, playlists, Up next - drops them, always; there is no setting (the
  * shared "Hide content" Shorts rows and the Shorts section are not shown on the phone, and nothing
  * here reads their prefs). A Short opened from a shared youtube.com/shorts/ link still plays in the

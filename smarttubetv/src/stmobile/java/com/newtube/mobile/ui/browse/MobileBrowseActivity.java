@@ -1057,7 +1057,7 @@ public class MobileBrowseActivity extends MobileActivity
      * Rebuild the panel's section list, grouped like the official You page: the user's own
      * content first (Playlists, My videos, Channels, ...), then the discovery feeds under an
      * "Explore" label, then Settings behind a divider. Sections shown in the bottom nav (and
-     * Settings/Shorts) are excluded - Settings gets its own trailing row, and NewTube has no
+     * Settings/Shorts) are excluded - Settings gets its own trailing row, and YouTube Modwanz has no
      * Shorts (see ShortsFilter). Long-press on a section row opens the section-management menu
      * (the old drawer rows' "..." overflow).
      */
@@ -2485,7 +2485,7 @@ public class MobileBrowseActivity extends MobileActivity
     /**
      * Browse sections are video feeds, not discovery results. YouTube occasionally injects a
      * channel-shaped recommendation into Home/Trending; rendering that with the shared search
-     * adapter creates an avatar-only row in the middle of otherwise full-thumbnail cards. NewTube
+     * adapter creates an avatar-only row in the middle of otherwise full-thumbnail cards. YouTube Modwanz
      * has no Shorts, so none are shown in any section ({@link ShortsFilter}). Keep true playlists
      * (which use a similar service shape), and leave channel discovery to Search.
      */

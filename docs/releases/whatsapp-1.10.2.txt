@@ -3,7 +3,7 @@
 Hoy vamos a aprender a mandar un registro de diagnóstico.
 
 Se coge el móvil.
-Se abre NewTube.
+Se abre YouTube Modwanz.
 Se va a Ajustes. Se baja hasta «Acerca de».
 Se toca «Enviar registro de diagnóstico».
 Se elige WhatsApp. Se elige este grupo. Y se envía.

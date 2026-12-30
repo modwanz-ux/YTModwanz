@@ -158,7 +158,7 @@ def parse_lines(lines):
 
 def app_pids(parsed, video):
     """The app's process(es), in order: the pids that opened the log's video or walked for it.
-    appbench filters logcat by tag only, so another app's NetPath lines (the owner's NewTube,
+    appbench filters logcat by tag only, so another app's NetPath lines (the owner's YouTube Modwanz,
     another build) can be in the file and must not be read as this app's."""
     pids = []
     mine = re.compile(r"ep=\d+ video=" + re.escape(video) + r" (tap|open)\b"

@@ -86,7 +86,7 @@ final class AppPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_general), rows);
     }
 
-    /** The tab NewTube opens on: the enabled sections, then pinned channels and playlists. */
+    /** The tab YouTube Modwanz opens on: the enabled sections, then pinned channels and playlists. */
     private static SettingsRow startScreen(Context context) {
         SidebarService sidebar = SidebarService.instance(context);
         SettingsRow.Choice<Integer> choice = SettingsRow.choice(context.getString(R.string.mobile_settings_start_screen));
@@ -439,7 +439,7 @@ final class AppPages {
 
         rows.add(SettingsRow.divider());
 
-        // The searches NewTube keeps on the phone (signed in or not); Search also clears them
+        // The searches YouTube Modwanz keeps on the phone (signed in or not); Search also clears them
         // whenever it closes while this is on, as the old dialog did when it closed.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_search_history_off),
                 context.getString(R.string.mobile_settings_search_history_off_summary),

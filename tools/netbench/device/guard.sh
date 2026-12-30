@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage: guard.sh app|start|net
 #   app   : check app must hold focus
-#   start : focus must be the check app, the launcher, or the owner's idle NewTube
+#   start : focus must be the check app, the launcher, or the owner's idle YouTube Modwanz
 #           (never a call screen / WhatsApp / shade / keyguard)
 #   net   : only the call-state check (plus shade/awake info)
 # Exit 0 = safe to act. Prints a one-line verdict.

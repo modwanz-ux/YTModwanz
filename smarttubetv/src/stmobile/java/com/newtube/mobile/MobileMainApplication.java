@@ -178,7 +178,7 @@ public class MobileMainApplication extends MainApplication {
         com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.VideoActionPresenter.setPlayingReturn(
                 tapped -> com.newtube.mobile.ui.playback.PlayingReturn.bringToFront(this, tapped));
 
-        // Settings > About ends with "Star NewTube on GitHub" and "Share NewTube" (phone strings,
+        // Settings > About ends with "Star YouTube Modwanz on GitHub" and "Share YouTube Modwanz" (phone strings,
         // so the rows are built here, not in the shared presenter).
         com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.AboutSimpleSettingsPresenter.setPhoneExtraRows(
                 com.newtube.mobile.ui.about.AboutShareRows::create);
@@ -802,7 +802,7 @@ public class MobileMainApplication extends MainApplication {
         AppServiceIntCached.setPersistedAppInfoEnabled(!forceFreshAppInfo);
 
         // SIGN-IN FIX (mobile-only): on a phone the device-code approval happens in a browser on
-        // the SAME device, so the sign-in poll completes while NewTube is backgrounded and the TV
+        // the SAME device, so the sign-in poll completes while YouTube Modwanz is backgrounded and the TV
         // flow's follow-up account-picker startActivity is silently blocked by Android 10+
         // background-start rules - the app looked like sign-in did nothing. Skip the picker (the
         // account is auto-selected on token persist) and toast instead; Home refreshes itself via

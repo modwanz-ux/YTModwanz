@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src=".github/assets/icon.png" width="112" height="112" alt="NewTube icon">
+<img src=".github/assets/icon.png" width="112" height="112" alt="YouTube Modwanz icon">
 
-# NewTube
+# YouTube Modwanz
 
 ### Built on SmartTube. Made for your phone.
 
@@ -21,16 +21,16 @@ and cast to SmartTube on your TV.
 
 <br>
 
-<img src=".github/assets/hero.webp" width="100%" alt="Three NewTube screens: the sign-in code, the watch page playing Sintel, and the Downloads tab">
+<img src=".github/assets/hero.webp" width="100%" alt="Three YouTube Modwanz screens: the sign-in code, the watch page playing Sintel, and the Downloads tab">
 
 </div>
 
 > [!NOTE]
-> **NewTube is SmartTube's work underneath.** The engine that talks to YouTube, the account
+> **YouTube Modwanz is SmartTube's work underneath.** The engine that talks to YouTube, the account
 > sign-in and the SponsorBlock, DeArrow and Return YouTube Dislike integrations all come from
-> [SmartTube](https://github.com/yuliskov/SmartTube). NewTube adds a touch interface, its own
+> [SmartTube](https://github.com/yuliskov/SmartTube). YouTube Modwanz adds a touch interface, its own
 > player and offline saving. It is an independent project, not endorsed by SmartTube's developer.
-> NewTube takes no donations: if you find it useful, [support SmartTube](https://github.com/yuliskov/SmartTube#donation).
+> YouTube Modwanz takes no donations: if you find it useful, [support SmartTube](https://github.com/yuliskov/SmartTube#donation).
 
 ## Features
 
@@ -106,7 +106,7 @@ YouTube app.
 </details>
 
 <p align="center">
-<img src=".github/assets/demo.webp" width="23%" alt="NewTube in motion: Blender Studio's channel, a video with chapters, the comments panel, a seek and the mini-player">
+<img src=".github/assets/demo.webp" width="23%" alt="YouTube Modwanz in motion: Blender Studio's channel, a video with chapters, the comments panel, a seek and the mini-player">
 <img src=".github/assets/screens/comments.webp" width="23%" alt="Comments panel under the video">
 <img src=".github/assets/screens/mini.webp" width="23%" alt="Mini-player over a channel page">
 <img src=".github/assets/screens/light.webp" width="23%" alt="The watch page in the light theme">
@@ -123,27 +123,27 @@ YouTube app.
 | Not sure (any ARM phone) | `NewTube_<version>_universal.apk` (bigger) |
 | Older x86 devices and emulators | `NewTube_<version>_x86.apk` |
 
-- **Requires Android 7.0 or newer.** NewTube has its own package name
+- **Requires Android 7.0 or newer.** YouTube Modwanz has its own package name
   (`com.modwanz.youtube`), so it installs next to SmartTube or the YouTube app.
 - **Updates:** with [Obtainium](https://obtainium.imranr.dev), choose *Add app* and paste
-  `https://github.com/aleixrodriala/newtube`, or install a newer APK over the old one. NewTube
+  `https://github.com/aleixrodriala/newtube`, or install a newer APK over the old one. YouTube Modwanz
   also checks for new versions itself and offers them in the app.
 - **Verify what you install.** Every APK is signed with the same key. Its certificate SHA-256 is
   `2e:f9:9d:76:ed:fa:d9:88:ad:17:cd:ee:8b:a1:8c:63:4e:23:0f:e1:e3:cb:1f:dc:6c:db:02:49:37:0a:36:c9`.
   Check it with `apksigner verify --print-certs <file>.apk`. Each release also lists a SHA-256 for every file.
   From 1.10.3 the APKs are built by GitHub Actions from the tagged source; check that with
   `gh attestation verify <file>.apk -R aleixrodriala/newtube`.
-  NewTube's key is not SmartTube's, so neither app can update the other.
+  YouTube Modwanz's key is not SmartTube's, so neither app can update the other.
 - **Distributed on GitHub**, not on Google Play.
 
 ## How sign-in works
 
-1. Open the **You** tab, tap the account row, then **Sign in**. NewTube shows a short code.
+1. Open the **You** tab, tap the account row, then **Sign in**. YouTube Modwanz shows a short code.
 2. Tap **Continue with Google**. Google's own page opens: pick your account and allow access.
-   It may mention a TV, because NewTube signs in the same way a TV does.
+   It may mention a TV, because YouTube Modwanz signs in the same way a TV does.
 3. Come back. Sign-in finishes by itself.
 
-Your password is only ever typed into Google's page, never into NewTube. The login token is
+Your password is only ever typed into Google's page, never into YouTube Modwanz. The login token is
 stored on your phone and never sent to the developer. You can revoke it at any time at
 [myaccount.google.com/security](https://myaccount.google.com/security), under
 *Your connections to third-party apps & services*.
@@ -165,9 +165,9 @@ app opens (Home shows loading placeholders first). The method and the full table
 | Reopen a half-watched video → picture | 0.37 s | – |
 | Tap a shared link → first frame | 0.66 s | 0.84 s |
 
-## NewTube and SmartTube
+## YouTube Modwanz and SmartTube
 
-|  | SmartTube | NewTube |
+|  | SmartTube | YouTube Modwanz |
 |:--|:--|:--|
 | Made for | Android TV and TV boxes | Phones and tablets |
 | Controls | TV remote (D-pad) | Touch and gestures |
@@ -178,7 +178,7 @@ app opens (Home shows loading placeholders first). The method and the full table
 | License | MIT | MIT |
 
 Have an Android TV? Get [SmartTube](https://github.com/yuliskov/SmartTube). It's excellent,
-and NewTube can cast to it.
+and YouTube Modwanz can cast to it.
 
 ## FAQ
 
@@ -186,7 +186,7 @@ and NewTube can cast to it.
 <summary><b>Can SmartTube be installed on phones?</b></summary>
 
 SmartTube is made for Android TV and TV boxes, and its README says "There will not be a phone
-version." NewTube is an unofficial phone client built on SmartTube's engine, with a touch interface,
+version." YouTube Modwanz is an unofficial phone client built on SmartTube's engine, with a touch interface,
 its own player and offline saving. It is an independent project, not endorsed by SmartTube's developer.
 
 </details>
@@ -194,7 +194,7 @@ its own player and offline saving. It is an independent project, not endorsed by
 <details>
 <summary><b>Do I need microG, GmsCore, root or ReVanced?</b></summary>
 
-No. NewTube isn't a patched YouTube app. It signs in with a code the way a TV does, so it
+No. YouTube Modwanz isn't a patched YouTube app. It signs in with a code the way a TV does, so it
 doesn't need Google Play Services or a stand-in for them.
 
 </details>
@@ -205,7 +205,7 @@ doesn't need Google Play Services or a stand-in for them.
 They're all good apps, and which one fits depends on what you want. NewPipe and LibreTube
 don't sign in to a Google account; they keep subscriptions on your phone or on a Piped server.
 ReVanced patches the official app and needs GmsCore unless you're rooted.
-NewTube is built on SmartTube, so it uses your real account without any of that.
+YouTube Modwanz is built on SmartTube, so it uses your real account without any of that.
 
 </details>
 
@@ -214,12 +214,12 @@ NewTube is built on SmartTube, so it uses your real account without any of that.
 
 Yes. [SmarterTube](https://github.com/CodeSculptor/SmarterTube) is another independent phone
 fork of SmartTube, worth comparing. The two are separate projects. One difference today
-(September 2026): NewTube can save videos for offline.
+(September 2026): YouTube Modwanz can save videos for offline.
 
 </details>
 
 <details>
-<summary><b>Is it safe? How do I know the APK is really NewTube?</b></summary>
+<summary><b>Is it safe? How do I know the APK is really YouTube Modwanz?</b></summary>
 
 Up to 1.10.2 the APKs were built on the maintainer's computer. From 1.10.3 they're built by
 GitHub Actions from the tagged source, and each file has a build attestation you can check with
@@ -237,7 +237,7 @@ in [PRIVACY.md](PRIVACY.md). Every check, with links, is also on the website und
 <details>
 <summary><b>Was this made with AI?</b></summary>
 
-Yes, in large part. NewTube is one person's project, and most of its own code (the phone
+Yes, in large part. YouTube Modwanz is one person's project, and most of its own code (the phone
 interface, the player and the network work) was written with AI coding assistants (Claude and
 Codex); the commit trailers say so. The maintainer directs and reviews that work and uses the app
 daily. Each [release record](docs/releases/) lists what was checked on a real phone, what only in
@@ -249,7 +249,7 @@ automated tests, and what is still open. The engine underneath is SmartTube's, w
 <details>
 <summary><b>Why no donations?</b></summary>
 
-NewTube doesn't take donations. SmartTube did the heavy lifting, so if you want to give
+YouTube Modwanz doesn't take donations. SmartTube did the heavy lifting, so if you want to give
 something back, [support SmartTube](https://github.com/yuliskov/SmartTube#donation).
 
 </details>
@@ -257,9 +257,9 @@ something back, [support SmartTube](https://github.com/yuliskov/SmartTube#donati
 <details>
 <summary><b>A video won't play. What now?</b></summary>
 
-YouTube sometimes refuses a video or an account. NewTube retries through other routes, but not
+YouTube sometimes refuses a video or an account. YouTube Modwanz retries through other routes, but not
 every video comes back. If one keeps failing, [open an issue](https://github.com/aleixrodriala/newtube/issues/new/choose)
-with the video link and your NewTube version.
+with the video link and your YouTube Modwanz version.
 
 </details>
 
@@ -277,7 +277,7 @@ SmartTube's original README is kept at [docs/UPSTREAM_README_SmartTube.md](docs/
 
 ## Translate
 
-NewTube's phone screens are in English and Spanish so far. You can translate them in your browser
+YouTube Modwanz's phone screens are in English and Spanish so far. You can translate them in your browser
 on **[Weblate](https://hosted.weblate.org/projects/newtube/)**, with no coding and no GitHub
 account needed. The
 settings and messages inherited from SmartTube already exist in about 45 languages and just need
@@ -286,14 +286,14 @@ next release. How it works and what to translate first: [TRANSLATING.md](TRANSLA
 
 ## Building and contributing
 
-New releases, help and ideas are on the [NewTube Discord](https://discord.gg/xu3v6euSHq).
+New releases, help and ideas are on the [YouTube Modwanz Discord](https://discord.gg/xu3v6euSHq).
 Issues and pull requests are welcome. Build instructions are in [docs/BUILDING.md](docs/BUILDING.md).
 The [changelog](CHANGELOG.md) covers every release, with a
 [Spanish edition](CHANGELOG.es.md) for the testers.
 
 ## License
 
-[MIT](LICENSE), the same as SmartTube. © yuliskov (SmartTube) and NewTube contributors.
+[MIT](LICENSE), the same as SmartTube. © yuliskov (SmartTube) and YouTube Modwanz contributors.
 
 ## Star history
 
@@ -301,12 +301,12 @@ The [changelog](CHANGELOG.md) covers every release, with a
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=aleixrodriala/newtube&type=Date&theme=dark">
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=aleixrodriala/newtube&type=Date">
-    <img alt="NewTube's GitHub stars over time" src="https://api.star-history.com/svg?repos=aleixrodriala/newtube&type=Date" width="100%">
+    <img alt="YouTube Modwanz's GitHub stars over time" src="https://api.star-history.com/svg?repos=aleixrodriala/newtube&type=Date" width="100%">
   </picture>
 </a>
 
 ---
 
-*NewTube is an independent, unofficial project. It is not affiliated with, funded, authorized or
+*YouTube Modwanz is an independent, unofficial project. It is not affiliated with, funded, authorized or
 endorsed by Google LLC, YouTube, or SmartTube's developer, and it hosts no content. Save only what
 the law and the platform's terms allow you to. YouTube, Android and Google are trademarks of Google LLC.*

@@ -1,6 +1,6 @@
-# NewTube Changelog
+# YouTube Modwanz Changelog
 
-All notable user-facing changes to NewTube, the phone app built on SmartTube.
+All notable user-facing changes to YouTube Modwanz, the phone app built on SmartTube.
 
 ## 1.17.2 — 2026-12-12 — Tricicle Edition
 
@@ -11,7 +11,7 @@ A quiet nod to Tricicle for a player that can pick up where it left off.
 - **The mini-player keeps your place on Android 10 and earlier.** Expanding
   it could start the same video again. Returning to the app also avoids a
   crash when the old video surface is gone.
-- **Your quality choice survives a retry on the same video.** NewTube also
+- **Your quality choice survives a retry on the same video.** YouTube Modwanz also
   handles HLS streams that reuse a format ID for different resolutions and
   keeps Wi-Fi and mobile bandwidth estimates separate.
 - **Live playback ignores out-of-date DVR updates.** A late update could
@@ -44,7 +44,7 @@ without taking your settings down with it.
 
 - **A video decoder that fails to start no longer lowers your quality for
   good.** When the phone's decoder couldn't start (for example right after
-  the screen woke up, or with another app holding it), NewTube switched that
+  the screen woke up, or with another app holding it), YouTube Modwanz switched that
   video to 1080p AVC to recover, and saved it as your format, so every later
   video stayed capped. Now the fallback is only for the video that failed;
   the next one starts on your choice again. Same for audio. Thanks to
@@ -86,7 +86,7 @@ fixes ship here.)
 - **Full quality arrives sooner.** The low-quality start of a video is
   replaced once the connection allows more, so 1080p shows up in about 5 s on
   Wi-Fi instead of about 10.
-- **No 720p cap on the watch page** when NewTube's "Background data" is off
+- **No 720p cap on the watch page** when YouTube Modwanz's "Background data" is off
   on mobile data: Android reports that like Data Saver, so it capped the
   picture for people who only meant "not in the background".
 
@@ -123,9 +123,9 @@ vertical videos and a minute that no longer stutters.
 ### Fixed
 
 - **The app opens on Android 7.0 again (#78).** Every Android 7.0 phone
-  closed NewTube right at launch, since the first public release.
+  closed YouTube Modwanz right at launch, since the first public release.
 - **No pause and rewind at the one-minute mark (#84).** When YouTube refuses
-  a session at 60 seconds, the buffered video keeps playing while NewTube
+  a session at 60 seconds, the buffered video keeps playing while YouTube Modwanz
   fetches a working link for the same stream, so there's no stop and no jump
   back. If that fails, the old recovery resumes at the exact second.
 - **⏮ goes back even with SponsorBlock.** After a restart, a second tap now
@@ -149,7 +149,7 @@ for a release you won't notice: a build change on the way to F-Droid.
 ### Changed
 
 - **One less library inside the app.** Videos still stream over the same
-  built-in Cronet engine (HTTP/3 and HTTP/2), now through NewTube's own copy
+  built-in Cronet engine (HTTP/3 and HTTP/2), now through YouTube Modwanz's own copy
   of media3's Cronet code, so the app no longer carries a library that
   declares Google Play Services. Nothing changes in how videos load.
 - **Translations are open on [Weblate](https://hosted.weblate.org/projects/newtube/).**
@@ -203,7 +203,7 @@ screen sleep, and a dub that stays on the video you picked it for.
 ### Privacy
 
 - **Android backup and device transfer no longer copy your sign-in.** A
-  restored or transferred NewTube comes back signed out; your settings still
+  restored or transferred YouTube Modwanz comes back signed out; your settings still
   come along.
 - **The in-app Backup and restore zip no longer contains the sign-in tokens.**
   Restoring a backup means signing in again.
@@ -274,8 +274,8 @@ channel's tab names stay on one line, and About gets a star and a Share row.
 
 ### New
 
-- **Star and share NewTube.** Settings → About ends with two rows: "Star
-  NewTube on GitHub" opens the project page, and "Share NewTube" opens your
+- **Star and share YouTube Modwanz.** Settings → About ends with two rows: "Star
+  YouTube Modwanz on GitHub" opens the project page, and "Share YouTube Modwanz" opens your
   phone's share sheet with a line about the app and its website link. Nothing
   asks you to do either.
 
@@ -383,7 +383,7 @@ loading, and no more Shorts.
   tab, autoplay skips Shorts, and the Shorts settings are gone. A Shorts link
   someone shares still opens in the normal player.
 - **No Notifications section.** YouTube refuses its notifications inbox to
-  the TV-style sign-in NewTube uses, so the section could only stay empty. It
+  the TV-style sign-in YouTube Modwanz uses, so the section could only stay empty. It
   and its setting are gone.
 - **Rotate lock is gone** from the player settings. Instead, after you go
   fullscreen with the button, rotation goes back to the phone (with
@@ -410,9 +410,9 @@ loading, and no more Shorts.
   picture-in-picture) brings it back where it was, instead of loading it
   again.
 - **New versions show up by themselves.** The You tab's "Update available"
-  row and dot only appeared when NewTube started from scratch and its last
+  row and dot only appeared when YouTube Modwanz started from scratch and its last
   check was over 12 hours old, so a new version could go unnoticed for a day
-  or more unless you tapped Check for updates. NewTube now checks quietly
+  or more unless you tapped Check for updates. YouTube Modwanz now checks quietly
   whenever you come back to it, at most once an hour. This helps from the
   next version on: 1.11.0 finds this one the old way, or with Check for
   updates.
@@ -437,8 +437,8 @@ sooner, and updates come in one sheet.
 
 - **Videos no longer end after a minute with "Unknown source error".** For
   some anonymous sessions, YouTube serves only the first minute of a video to
-  the services NewTube asks first and refuses the rest, also after a skip or a
-  resume past that minute. NewTube retried those same services until it gave
+  the services YouTube Modwanz asks first and refuses the rest, also after a skip or a
+  resume past that minute. YouTube Modwanz retried those same services until it gave
   up. It now recognises that refusal, remembers it, and carries on with a
   service that keeps serving (the embed player, the TV service, or a
   low-resolution stream as a last resort). It also starts a fresh anonymous
@@ -448,12 +448,12 @@ sooner, and updates come in one sheet.
   on the slower emulators), sometimes repeated a few seconds, and played on.
 - **Made-for-kids videos play.** They stopped with "Unknown source error"
   ([#5](https://github.com/aleixrodriala/newtube/issues/5)): the YouTube
-  service NewTube asks first refuses them, and what it tried next was refused
-  too, or held the video for its pre-roll ad and gave up. NewTube now asks, in
+  service YouTube Modwanz asks first refuses them, and what it tried next was refused
+  too, or held the video for its pre-roll ad and gave up. YouTube Modwanz now asks, in
   an order measured on real phones, the one that serves them, and waits out an
   ad hold instead of failing. On a Pixel 9 over mobile data, 25 kids videos
   out of 25 played, starting in about 1.3 s (median).
-- **Signed in, videos start on the first or second try.** NewTube first asked a
+- **Signed in, videos start on the first or second try.** YouTube Modwanz first asked a
   route YouTube no longer serves to signed-in apps, then walked many others.
   In a test with the same account, the previous version played 3 of the first
   7 videos and needed 128 requests for them; this one played all 13 of the 16
@@ -462,7 +462,7 @@ sooner, and updates come in one sheet.
 - **Videos that can't play say so quickly.** A removed, age-restricted (and not
   embeddable) or members-only video stops at its own reason after two to four
   requests instead of trying every service, also in Spanish. A private video
-  no longer makes NewTube treat the next videos as blocked, and autoplay stops
+  no longer makes YouTube Modwanz treat the next videos as blocked, and autoplay stops
   after two unplayable videos in a row instead of skipping through a list.
 - **Watch history sync is retried** when its first sync with your account
   fails (up to three tries), instead of being dropped.
@@ -481,11 +481,11 @@ sooner, and updates come in one sheet.
   1.05 s instead of 8.3 s, and an 18+ one in about 1.1 s instead of 3.8 s when
   YouTube shows no pre-roll ad; live videos start as before. YouTube's
   background security check now waits until your video is on screen, the
-  loading image lifts at the first frame, and NewTube keeps what it worked out
+  loading image lifts at the first frame, and YouTube Modwanz keeps what it worked out
   about YouTube's player instead of redoing it for every video.
 - **The first video after YouTube updates its player** (every few days, and
   right after installing) started 1.1 to 2.8 s sooner in tests of that
-  situation when it is an ordinary or a live one: NewTube no longer waits to check the new player before asking for
+  situation when it is an ordinary or a live one: YouTube Modwanz no longer waits to check the new player before asking for
   a video that doesn't need it.
 - **Fewer requests to YouTube.** A second video from the same made-for-kids
   channel, a live video tapped from a list, and a kids video recovering from a
@@ -498,7 +498,7 @@ sooner, and updates come in one sheet.
   version, its size and what's new, then Update. The download shows its
   progress, can be cancelled, keeps going if you leave the app, and Android's
   installer opens straight away when it's done. The first time, the sheet
-  explains Android's "install unknown apps" permission. After updating, NewTube
+  explains Android's "install unknown apps" permission. After updating, YouTube Modwanz
   tells you and shows what's new. Checking no longer downloads the update by
   itself.
 
@@ -517,7 +517,7 @@ follows the size you chose on your phone, and Check for updates works.
 
 ### Fixed
 
-- **Text follows your phone's font size.** NewTube sized its top bar, tabs,
+- **Text follows your phone's font size.** YouTube Modwanz sized its top bar, tabs,
   menus and settings from a density of its own, inherited from SmartTube's TV
   layout, so the phone's font size and display size only reached the video
   feed. Now the rest of the app follows both (the tab labels only the display
@@ -529,7 +529,7 @@ follows the size you chose on your phone, and Check for updates works.
   other apps. If you had raised UI
   scale to read more easily, try a lower value: it now enlarges the feed too.
 - **Check for updates works.** Settings → About → Check for updates looked for a
-  file NewTube's releases didn't publish, and failed with "Value Not of type
+  file YouTube Modwanz's releases didn't publish, and failed with "Value Not of type
   java.lang.String" ([#4](https://github.com/aleixrodriala/newtube/issues/4)).
   Every release now carries it, 1.10.2 and 1.10.3 can update from the app too,
   and a failed check says so in plain words.
@@ -550,7 +550,7 @@ and the APKs are now built on GitHub's servers.
 ### Changed
 
 - **Dislike counts are now opt-in.** Return YouTube Dislike is a community
-  service that learns which videos you open, so NewTube no longer asks it
+  service that learns which videos you open, so YouTube Modwanz no longer asks it
   unless you turn on Settings → Player → Dislike counts. Without it the watch
   page shows YouTube's like count and a plain dislike button, instead of an
   estimate made up from the likes.
@@ -564,11 +564,11 @@ and the APKs are now built on GitHub's servers.
   a sub-page returns you to where you were
   ([#2](https://github.com/aleixrodriala/newtube/issues/2)).
 - **Older Android versions.** On phones older than Android 10, a class that only
-  exists from Android 10 on could stop NewTube from getting the token YouTube
+  exists from Android 10 on could stop YouTube Modwanz from getting the token YouTube
   asks for, and then every video failed with "Can't get video info" (seen by
   SmartTube on Android 7.1; their fix).
 - **A slow start of YouTube's bot check no longer leaves a broken token
-  generator behind.** If it isn't ready within 20 seconds, NewTube now gives up
+  generator behind.** If it isn't ready within 20 seconds, YouTube Modwanz now gives up
   cleanly and tries again the next time it needs a token.
 
 ### Behind the scenes
@@ -728,7 +728,7 @@ with videos that now travel in your pocket. This release ships everything since
 - **Downloaded videos play like any other video**, in the same player with the
   same watch page - also with no connection at all. When a video fails to load
   online and a downloaded copy exists, the copy plays instead.
-- Files land in `Movies/NewTube` (video, MP4) and `Music/NewTube` (audio, M4A),
+- Files land in `Movies/YouTube Modwanz` (video, MP4) and `Music/YouTube Modwanz` (audio, M4A),
   visible to the gallery and any file manager. Downloads continue in the
   background with a progress notification and can be cancelled from it.
 
@@ -771,16 +771,16 @@ with videos that now travel in your pocket. This release ships everything since
 
 ### SABR ships as an optional playback source — off by default
 
-- NewTube can now play a YouTube response that carries **no direct links** —
+- YouTube Modwanz can now play a YouTube response that carries **no direct links** —
   video and audio tracks with only a streaming endpoint — using SABR. Both SABR
   switches are in Settings and both are **off**: "Play videos that have no
   direct links" and "Prefer SABR even when links work".
 - **Why it is off.** It was built on by default and turned off before release,
   because it never once carried a video that would not otherwise play. In seven
-  normal openings the client NewTube uses always returned working links, so the
+  normal openings the client YouTube Modwanz uses always returned working links, so the
   fallback was never reached. When it was forced onto the path, the server
   answered every request by asking for the video page to be reloaded, and
-  playback failed. Turning it on is also not free: NewTube stops asking further
+  playback failed. Turning it on is also not free: YouTube Modwanz stops asking further
   clients for that video, and spends its retry budget on SABR before trying
   anything else. It stays off until it can finish a playback.
 - **Nothing you see today changes.** Videos still open the way they did in
@@ -808,7 +808,7 @@ with videos that now travel in your pocket. This release ships everything since
 
 - Turned on, the fallback cannot finish a playback, and now we know why: for the
   clients it uses, YouTube serves only the **first minute** of a video without a
-  device attestation NewTube cannot produce. Past roughly 60 seconds the server
+  device attestation YouTube Modwanz cannot produce. Past roughly 60 seconds the server
   simply returns no video. Resuming a part-watched video starts past that line,
   which is why it failed immediately in testing.
 - SABR speed and data use were measured on one video, one network and one phone;
@@ -1317,7 +1317,7 @@ Live DVR and the first performance-loop round.
 
 ## 1.2.0 — 2026-07-11
 
-The big one: NewTube became a true phone app.
+The big one: YouTube Modwanz became a true phone app.
 
 - **Phone-only**: all Android TV code is gone. The universal APK dropped from
   ~90 MB to ~39 MB (release).

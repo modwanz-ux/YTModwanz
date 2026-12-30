@@ -132,8 +132,8 @@ def json_ld(lang, strings):
     data = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "NewTube",
-        "alternateName": "NewTube for Android",
+        "name": "YouTube Modwanz",
+        "alternateName": "YouTube Modwanz for Android",
         "description": strings["ld_description"],
         "inLanguage": lang,
         "applicationCategory": "MultimediaApplication",

@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** NEWTUBE(shorts): NewTube shows no Shorts, whatever the stored Hide content prefs say. */
+/** NEWTUBE(shorts): YouTube Modwanz shows no Shorts, whatever the stored Hide content prefs say. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, manifest = Config.NONE, application = Application.class)
 @ConscryptMode(ConscryptMode.Mode.OFF)

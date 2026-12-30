@@ -268,7 +268,7 @@ public class AppUpdateChecker implements AppVersionCheckerListener, AppDownloade
         if (!checkApk(path, mLatestVersionNumber)) {
             // NEWTUBE(update-flow): used to return silently, leaving whoever asked waiting forever
             FileHelpers.delete(path);
-            mListener.onDownloadError(new IllegalStateException("The downloaded file is not NewTube " + mLatestVersionName));
+            mListener.onDownloadError(new IllegalStateException("The downloaded file is not YouTube Modwanz " + mLatestVersionName));
             return;
         }
 

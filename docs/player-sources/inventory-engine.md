@@ -1,6 +1,6 @@
 > Copied from a private working folder on 2026-09-28: the tools it names (harness, appbench, recap, proxy, corpus) now live in `tools/netbench/`; the raw results and logs it cites are not in the repo.
 
-# NewTube /player engine inventory (ground truth for the source benchmark)
+# YouTube Modwanz /player engine inventory (ground truth for the source benchmark)
 
 Written 2026-09-28 by reading the code, READ-ONLY. Nothing was built or run in the repo.
 
@@ -441,7 +441,7 @@ Commits are from `git log --author=Aleix` in MSC and the `MobileMainApplication`
 
 **ANDROID_REEL**
 - In the upstream ring ("doesn't require pot and cipher"). Upstream now comments it out ("hangs on all engines").
-- No NewTube-specific evidence found. Pixel 2026-09-28: `OK usableAdaptive=0 sabr=y`.
+- No YouTube Modwanz-specific evidence found. Pixel 2026-09-28: `OK usableAdaptive=0 sabr=y`.
 
 **ANDROID, ANDROID_SDK_LESS, WEB_CREATOR, WEB_MUSIC, TV_KIDS, INITIAL**
 - Never on the phone ring.

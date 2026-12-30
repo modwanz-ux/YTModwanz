@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post a published NewTube release to #announcements on the NewTube Discord server.
+"""Post a published YouTube Modwanz release to #announcements on the YouTube Modwanz Discord server.
 
 The post is one embed: the release name linked to its page, the "What's new" section of the
 GitHub release notes as written, and where to get it. The webhook URL is a secret
@@ -32,7 +32,7 @@ def description(release):
     tag = release["tagName"]
     news = whats_new(release["body"])
     tail = (f"**Download:** [{tag} on GitHub]({release['url']}). Most phones want "
-            f"`NewTube_{tag.lstrip('v')}_arm64-v8a.apk`. Already have NewTube? "
+            f"`NewTube_{tag.lstrip('v')}_arm64-v8a.apk`. Already have YouTube Modwanz? "
             "It updates from inside the app, in the You tab.")
     room = MAX_DESCRIPTION - len(tail) - 2
     if len(news) > room:
@@ -45,7 +45,7 @@ def description(release):
 def payload(release):
     return {
         "embeds": [{
-            "title": release["name"] or f"NewTube {release['tagName'].lstrip('v')}",
+            "title": release["name"] or f"YouTube Modwanz {release['tagName'].lstrip('v')}",
             "url": release["url"],
             "description": description(release),
             "color": COLOR,

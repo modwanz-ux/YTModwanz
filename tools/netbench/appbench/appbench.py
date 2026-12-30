@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """In-app source benchmark (netbench phase 1).
 
-Opens each (source, video) cell in the side-by-side benchmark build of NewTube
+Opens each (source, video) cell in the side-by-side benchmark build of YouTube Modwanz
 (com.modwanz.youtube.check: its own data, no account) with the source forced through
 debug.arc.player_client, lets it play like a user would for --play-s seconds (with the app's own
 auto-seek from debug.arc.bench_seek), then reads the app's NetPath lines and writes one JSON line
@@ -9,7 +9,7 @@ per open: what /player answered, what the loader chose, first frame, how far pla
 (bench-tick), the seek, and any error.
 
 Pixel hard rules: every intent is preceded by guard.sh start (focus is the check app, the launcher
-or the owner's idle NewTube; no shade; awake; no call). While a cell plays, the focus must stay on
+or the owner's idle YouTube Modwanz; no shade; awake; no call). While a cell plays, the focus must stay on
 the check app; if anything else takes it (the owner picked the phone up), the cell is aborted and
 the run stops. Intents always name the check package. No logcat -c. Media volume is set to 0 for
 the run and restored after.

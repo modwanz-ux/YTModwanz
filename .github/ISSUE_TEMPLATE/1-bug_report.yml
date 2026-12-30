@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in NewTube doesn't work
+description: Something in YouTube Modwanz doesn't work
 title: "[Bug]: "
 labels: [bug]
 
@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a NewTube bug. This tracker is for the NewTube phone app only.
+        Thanks for reporting a YouTube Modwanz bug. This tracker is for the YouTube Modwanz phone app only.
         Bugs in SmartTube on a TV belong in [SmartTube's tracker](https://github.com/yuliskov/SmartTube/issues).
 
   - type: checkboxes
@@ -23,7 +23,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: NewTube version
+      label: YouTube Modwanz version
       description: Settings → About.
       placeholder: "1.10.2"
     validations:

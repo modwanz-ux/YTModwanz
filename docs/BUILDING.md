@@ -1,4 +1,4 @@
-# Building NewTube
+# Building YouTube Modwanz
 
 Requirements: JDK 17 and Android SDK 37 (the app runs on Android 7 / API 24 and later).
 Point `local.properties` at your SDK (`sdk.dir=...`), and clone with submodules:
@@ -7,7 +7,7 @@ Point `local.properties` at your SDK (`sdk.dir=...`), and clone with submodules:
 git clone --recurse-submodules https://github.com/aleixrodriala/newtube.git
 ```
 
-`MediaServiceCore` and `SharedModules` are NewTube's forks of SmartTube's modules
+`MediaServiceCore` and `SharedModules` are YouTube Modwanz's forks of SmartTube's modules
 (`upstream` = yuliskov/<name>).
 
 ```bash

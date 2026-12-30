@@ -16,8 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The two rows at the end of Settings > About that help others find the app: "Star NewTube on
- * GitHub" (opens the repository) and "Share NewTube" (the system share sheet with one line and
+ * The two rows at the end of Settings > About that help others find the app: "Star YouTube Modwanz on
+ * GitHub" (opens the repository) and "Share YouTube Modwanz" (the system share sheet with one line and
  * the site link). They only act when tapped: no prompt, badge or counter anywhere else.
  */
 public final class AboutShareRows {
@@ -61,7 +61,7 @@ public final class AboutShareRows {
         }
     }
 
-    /** NewTube itself accepts shared text (search); sharing the app into itself makes no sense. */
+    /** YouTube Modwanz itself accepts shared text (search); sharing the app into itself makes no sense. */
     private static ComponentName[] ownTextTargets(Context context, Intent send) {
         List<ComponentName> own = new ArrayList<>();
         try {

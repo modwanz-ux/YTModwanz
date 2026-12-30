@@ -8,7 +8,7 @@ import java.util.Set;
 
 /**
  * NEWTUBE(source-catalog): one way of asking /player - an {@link AppClient} (upstream's identity:
- * client name, version, user agent, device fields) plus the decisions NewTube makes about how that
+ * client name, version, user agent, device fields) plus the decisions YouTube Modwanz makes about how that
  * client is asked. See {@link PlayerSourceCatalog} and netbench DESIGN.md section 3.1.
  *
  * <p>Immutable and free of runtime state: tokens, credentials, the signed-in state and debug

@@ -65,7 +65,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
             AppClient.TV_SIMPLY, // hangs?
             //AppClient.ANDROID_SDK_LESS, // doesn't require pot (hangs on cronet!)
     };
-    // === Mobile fast-start (NewTube touch flavor) =========================================
+    // === Mobile fast-start (YouTube Modwanz touch flavor) =========================================
     // When enabled by the mobile flavor, getVideoInfo asks the sources in PhoneSourcePlanner's
     // order (netbench LANES.md), led by a no-PO-token / no-cipher client (PREFERRED_FIRST_CLIENT).
     // TV builds never enable this flag, so they keep the WEB_EMBED-first order and unbounded
@@ -4386,7 +4386,7 @@ public class VideoInfoService extends VideoInfoServiceBase {
             return;
         }
 
-        // Mobile fast-start (NewTube touch flavor): the two fixes below are synchronous network
+        // Mobile fast-start (YouTube Modwanz touch flavor): the two fixes below are synchronous network
         // round-trips that gate first-playable-return. The subtitle-enrichment fetch uses the
         // web-pot WEB client, which regenerates the botguard PO-token (~1s) on every cold start;
         // the extended-HLS/storyboard fix is an extra IOS round-trip. Neither affects the base
