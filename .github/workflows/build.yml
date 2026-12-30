@@ -1,22 +1,23 @@
-name: Build YTModwanz APK
+name: Build YouTube Modwanz APK
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
   workflow_dispatch:
+
+env:
+  NDK_VERSION: "21.0.6113669"
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
-    env:
-      NDK_VERSION: 21.0.6113669
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Set up JDK 21
+      - name: Setup JDK 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -55,16 +56,22 @@ jobs:
             ./gradlew --no-daemon --stacktrace :smarttubetv:assembleStmobileDebug
           fi
 
-      - name: Collect APKs
+      - name: Collect Universal APK
         run: |
+          set -euo pipefail
           mkdir -p dist
-          find smarttubetv/build/outputs -type f -name "*.apk" -exec cp {} dist/ \;
+          APK_FILE=$(find smarttubetv/build/outputs/apk -type f -name "*universal*.apk" | head -n 1)
+          if [ -z "$APK_FILE" ]; then
+            echo "Universal APK tidak ditemukan!"
+            find smarttubetv/build/outputs/apk -type f -name "*.apk"
+            exit 1
+          fi
+          cp "$APK_FILE" dist/YouTube-Modwanz-universal.apk
           ls -lh dist/
 
-      - name: Upload APK Artifact
+      - name: Upload Universal APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: YTModwanz-APK-${{ github.run_number }}
-          path: dist/*.apk
+          name: YouTube-Modwanz-Universal-APK
+          path: dist/YouTube-Modwanz-universal.apk
           if-no-files-found: error
-          retention-days: 14
