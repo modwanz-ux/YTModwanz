@@ -94,24 +94,10 @@ public class AboutSimpleSettingsPresenter extends BasePresenter<Void> {
         }
 
         settingsPresenter.appendSingleButton(UiOptionItem.from(
-                getContext().getString(R.string.about_source_code),
-                getContext().getString(R.string.about_source_code_url).replace("https://", ""),
-                option -> Utils.openLinkExt(getContext(), getContext().getString(R.string.about_source_code_url))));
-        settingsPresenter.appendSingleButton(UiOptionItem.from(
-                getContext().getString(R.string.about_license),
-                getContext().getString(R.string.about_license_name),
-                option -> Utils.openLinkExt(getContext(), getContext().getString(R.string.about_license_url))));
-        settingsPresenter.appendSingleButton(UiOptionItem.from(
                 getContext().getString(R.string.diagnostic_log_send),
                 getContext().getString(R.string.diagnostic_log_send_desc),
                 option -> DiagnosticLog.share(getContext())));
 
-        PhoneExtraRows extraRows = sPhoneExtraRows;
-        if (extraRows != null) {
-            for (OptionItem row : extraRows.create(getContext())) {
-                settingsPresenter.appendSingleButton(row);
-            }
-        }
 
         settingsPresenter.showDialog(mainTitle);
     }

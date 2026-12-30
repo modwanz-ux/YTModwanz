@@ -752,8 +752,6 @@
     <string name="dialog_download">Baixar</string>
     <string name="msg_sign_in_to_save">Inicie sessão para salvar vídeos para playlists</string>
     <string name="about_app">Sobre %1$s</string>
-    <string name="about_source_code">Código fonte</string>
-    <string name="about_license">Licença</string>
     <string name="diagnostic_log_send">Enviar log de diagnóstico</string>
     <string name="diagnostic_log_send_desc">Para relatórios de bugs. Inclui os vídeos e canais que você abriu; senhas e tokens de login são removidos</string>
     <string name="diagnostic_log_subject">%1$s %2$s log de diagnóstico</string>

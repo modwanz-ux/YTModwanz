@@ -180,8 +180,6 @@ public class MobileMainApplication extends MainApplication {
 
         // Settings > About ends with "Star YouTube Modwanz on GitHub" and "Share YouTube Modwanz" (phone strings,
         // so the rows are built here, not in the shared presenter).
-        com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.AboutSimpleSettingsPresenter.setPhoneExtraRows(
-                com.newtube.mobile.ui.about.AboutShareRows::create);
 
         // NETWORK FORENSICS (mobile-only): observe default-network replacements/capability changes
         // so a Wi-Fi -> 5G transition can be correlated with URL remints, media errors and ABR

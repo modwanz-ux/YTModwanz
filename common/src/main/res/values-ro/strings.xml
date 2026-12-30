@@ -670,8 +670,6 @@
     <string name="dialog_download">Descărcare</string>
     <string name="msg_sign_in_to_save">Conectează-te pentru a salva videoclipuri în liste de redare</string>
     <string name="about_app">Despre %1$s</string>
-    <string name="about_source_code">Cod sursă</string>
-    <string name="about_license">Licență</string>
     <string name="diagnostic_log_send">Trimite jurnalul de diagnosticare</string>
     <string name="diagnostic_log_send_desc">Pentru raportarea erorilor. Include videoclipurile și canalele pe care le-ai deschis; parolele și token-urile de autentificare sunt eliminate</string>
     <string name="diagnostic_log_failed">Nu s-a putut crea jurnalul de diagnosticare</string>

@@ -354,11 +354,6 @@
     <string name="mobile_theme_system">Системная по умолчанию</string>
     <string name="mobile_theme_light">Светлая</string>
     <string name="mobile_theme_dark">Тёмная</string>
-    <string name="mobile_about_star">Поставить звезду YouTube Modwanz на GitHub</string>
-    <string name="mobile_about_star_desc">Бесплатно и с открытым исходным кодом. Звезда помогает другим найти его</string>
-    <string name="mobile_about_share">Поделиться YouTube Modwanz</string>
-    <string name="mobile_about_share_desc">Отправить ссылку тому, кому она понравится</string>
-    <string name="mobile_about_share_text">YouTube Modwanz — клиент YouTube для телефонов на базе SmartTube: %1$s</string>
     <string name="sabr_vod_option">Предпочитать SABR, даже когда ссылки работают (экспериментально; следующее VOD)</string>
     <string name="sabr_vod_stopped">Экспериментальное воспроизведение SABR остановлено. Нажмите воспроизведение для повтора или отключите SABR в настройках.</string>
     <string name="mobile_card_go_to_channel">Перейти к каналу %1$s</string>

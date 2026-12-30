@@ -752,8 +752,6 @@
     <string name="dialog_download">下载</string>
     <string name="msg_sign_in_to_save">登录后将视频保存到播放列表</string>
     <string name="about_app">关于 %1$s</string>
-    <string name="about_source_code">源代码</string>
-    <string name="about_license">许可证</string>
     <string name="diagnostic_log_send">发送诊断日志</string>
     <string name="diagnostic_log_send_desc">用于提交错误报告。包含你打开过的视频和频道；密码和登录令牌已移除</string>
     <string name="diagnostic_log_subject">%1$s %2$s 诊断日志</string>

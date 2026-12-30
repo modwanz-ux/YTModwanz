@@ -752,8 +752,6 @@
     <string name="dialog_download">Загрузить</string>
     <string name="msg_sign_in_to_save">Войдите, что бы сохранять видео в плейлист</string>
     <string name="about_app">О приложении %1$s</string>
-    <string name="about_source_code">Исходный код</string>
-    <string name="about_license">Лицензия</string>
     <string name="diagnostic_log_send">Отправить диагностические логи</string>
     <string name="diagnostic_log_send_desc">Для баг репортов. Включает видео и каналы которые вы открывали; пароли и токены удалены из лога</string>
     <string name="diagnostic_log_failed">Не удалось создать диагностический лог</string>

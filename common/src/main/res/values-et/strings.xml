@@ -624,8 +624,6 @@
     <string name="dialog_download">Laadi alla</string>
     <string name="msg_sign_in_to_save">Videote salvestamiseks esitusloenditesse logi sisse</string>
     <string name="about_app">Rakenduse teave: %1$s</string>
-    <string name="about_source_code">Lähtekood</string>
-    <string name="about_license">Litsents</string>
     <string name="diagnostic_log_send">Edasta diagnostikalogid</string>
     <string name="signed_in_success">Oled loginud sisse</string>
     <string name="original_lang">Algne</string>

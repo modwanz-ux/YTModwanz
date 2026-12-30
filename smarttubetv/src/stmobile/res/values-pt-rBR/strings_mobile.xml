@@ -356,11 +356,6 @@
     <string name="mobile_theme_dark">Escuro</string>
     <string name="mobile_theme_pure_black">Preto puro</string>
     <string name="mobile_theme_pure_black_summary">Preto em vez de cinza-escuro quando o aplicativo está no modo escuro. Economiza bateria em telas OLED</string>
-    <string name="mobile_about_star">Dê uma estrela ao YouTube Modwanz no GitHub</string>
-    <string name="mobile_about_star_desc">Livre e de código aberto. Uma estrela ajuda outras pessoas a encontrá-lo</string>
-    <string name="mobile_about_share">Compartilhar o YouTube Modwanz</string>
-    <string name="mobile_about_share_desc">Envie o link para alguém que gostaria de conhecer o app</string>
-    <string name="mobile_about_share_text">YouTube Modwanz — um cliente do YouTube para celular, baseado no SmartTube: %1$s</string>
     <string name="sabr_vod_option">Preferir SABR mesmo quando links funcionarem (experimental; próximo vídeo)</string>
     <string name="sabr_vod_stopped">A reprodução experimental com SABR foi interrompida. Toque em reproduzir para tentar novamente ou desative o SABR nas Configurações.</string>
 </resources>
