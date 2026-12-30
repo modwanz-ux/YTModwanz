@@ -1,5 +1,7 @@
 package com.youtubemodwanz.mobile.ui.settings;
 
+import com.youtubemodwanz.mobile.update.UpdateStatusNotifier;
+
 import android.content.Context;
 
 import androidx.annotation.NonNull;
@@ -171,7 +173,7 @@ public final class SettingsPages {
             AppUpdateChecker checker = new AppUpdateChecker(context, null);
             rows.add(SettingsRow.toggle(context.getString(R.string.check_updates_auto),
                     context.getString(R.string.mobile_settings_update_notify_summary),
-                    checker::isUpdateCheckEnabled, checker::setUpdateCheckEnabled));
+                    checker::isUpdateCheckEnabled, enabled -> { checker.setUpdateCheckEnabled(enabled); UpdateStatusNotifier.onToggleChanged(context, enabled); }));
         }
 
         rows.add(SettingsRow.divider());
