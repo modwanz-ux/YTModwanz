@@ -11,7 +11,7 @@
 Sign in with a code, keep it playing in the background, save videos for offline,
 and cast to SmartTube on your TV.
 
-[![Latest release](https://img.shields.io/github/v/release/aleixrodriala/youtubemodwanz?style=flat-square&label=release&color=1E2A78)](https://github.com/aleixrodriala/youtubemodwanz/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/aleixrodriala/youtubemodwanz?style=flat-square&label=release&color=1E2A78)](https://github.com/modwanz-ux/ytmodwanz/releases/latest)
 [![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-1E2A78?style=flat-square)](#download)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E2A78?style=flat-square)](LICENSE)
 [![Built on SmartTube](https://img.shields.io/badge/built_on-SmartTube-1E2A78?style=flat-square)](https://github.com/yuliskov/SmartTube)
@@ -114,7 +114,7 @@ YouTube app.
 
 ## Download
 
-<a href="https://github.com/aleixrodriala/youtubemodwanz/releases/latest"><img src="images/badge_github.png" height="64" alt="Get it on GitHub"></a>
+<a href="https://github.com/modwanz-ux/ytmodwanz/releases/latest"><img src="images/badge_github.png" height="64" alt="Get it on GitHub"></a>
 
 | Your device | File |
 |:--|:--|
