@@ -1,0 +1,21 @@
+{
+  "versionName": "31.97",
+  "versionCode": 2387,
+  "changelog": [
+    "YouTube Modwanz 31.97"
+  ],
+  "package": {
+    "downloadUrlList": [
+      "https://github.com/modwanz-ux/ytmodwanz/releases/latest/download/YouTube-Modwanz-universal.apk"
+    ],
+    "downloadUrlList_arm64-v8a": [
+      "https://github.com/modwanz-ux/ytmodwanz/releases/latest/download/YouTube-Modwanz-universal.apk"
+    ],
+    "downloadUrlList_armeabi-v7a": [
+      "https://github.com/modwanz-ux/ytmodwanz/releases/latest/download/YouTube-Modwanz-universal.apk"
+    ],
+    "downloadUrlList_x86": [
+      "https://github.com/modwanz-ux/ytmodwanz/releases/latest/download/YouTube-Modwanz-universal.apk"
+    ]
+  }
+}
