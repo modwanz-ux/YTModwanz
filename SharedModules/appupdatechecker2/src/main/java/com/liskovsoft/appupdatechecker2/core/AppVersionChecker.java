@@ -175,6 +175,17 @@ public class AppVersionChecker {
         private JSONObject getJSON(Uri urlStr) {
             JSONObject jo = null;
             try {
+                String body = fetchJsonFollowingRedirects(urlStr.toString());
+                if (body != null && body.trim().startsWith("{")) {
+                    jo = new JSONObject(body);
+                    return jo;
+                }
+            } catch (final Exception ex) {
+                Log.e(TAG, "Direct fetch failed: " + ex.getMessage(), ex);
+                mLastException = ex;
+            }
+
+            try {
                 DownloadManager manager = new DownloadManager(mContext);
                 MyRequest request = new MyRequest(urlStr);
                 long reqId = manager.enqueue(request);
@@ -182,8 +193,6 @@ public class AppVersionChecker {
                 InputStream content = manager.getStreamForDownloadedFile(reqId);
                 jo = new JSONObject(StreamUtils.inputStreamToString(content));
             } catch (final Exception ex) {
-                // IllegalStateException | IllegalArgumentException | JSONException | SocketTimeoutException |
-                // SocketException | StreamResetException | SSLException | ProtocolException
                 Log.e(TAG, ex.getMessage(), ex);
                 mLastException = ex;
             } finally {
@@ -191,6 +200,54 @@ public class AppVersionChecker {
             }
 
             return jo;
+        }
+
+        private String fetchJsonFollowingRedirects(String startUrl) throws Exception {
+            String current = startUrl;
+            for (int hops = 0; hops < 6; hops++) {
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) new java.net.URL(current).openConnection();
+                conn.setInstanceFollowRedirects(false);
+                conn.setConnectTimeout(10_000);
+                conn.setReadTimeout(10_000);
+                conn.setRequestProperty("User-Agent", "YouTube-Modwanz-Updater/1.0");
+                conn.setRequestProperty("Accept", "application/json");
+                conn.setRequestProperty("Cache-Control", "no-cache");
+
+                int code = conn.getResponseCode();
+                if (code == java.net.HttpURLConnection.HTTP_MOVED_PERM
+                        || code == java.net.HttpURLConnection.HTTP_MOVED_TEMP
+                        || code == java.net.HttpURLConnection.HTTP_SEE_OTHER
+                        || code == 307
+                        || code == 308) {
+                    String location = conn.getHeaderField("Location");
+                    conn.disconnect();
+                    if (location == null || location.isEmpty()) {
+                        return null;
+                    }
+                    current = new java.net.URL(new java.net.URL(current), location).toString();
+                    continue;
+                }
+
+                if (code != java.net.HttpURLConnection.HTTP_OK) {
+                    conn.disconnect();
+                    return null;
+                }
+
+                try (InputStream is = conn.getInputStream();
+                     java.io.BufferedReader reader = new java.io.BufferedReader(
+                             new java.io.InputStreamReader(is, java.nio.charset.StandardCharsets.UTF_8))) {
+                    StringBuilder sb = new StringBuilder();
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        sb.append(line).append('
+');
+                    }
+                    return sb.toString();
+                } finally {
+                    conn.disconnect();
+                }
+            }
+            return null;
         }
 
         @Override
