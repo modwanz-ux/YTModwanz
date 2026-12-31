@@ -239,8 +239,7 @@ public class AppVersionChecker {
                     StringBuilder sb = new StringBuilder();
                     String line;
                     while ((line = reader.readLine()) != null) {
-                        sb.append(line).append('
-');
+                        sb.append(line).append(System.lineSeparator());
                     }
                     return sb.toString();
                 } finally {
